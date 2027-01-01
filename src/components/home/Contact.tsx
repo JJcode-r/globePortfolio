@@ -25,7 +25,7 @@ const validate = (values: Values, audience: Audience) => {
 };
 
 const inputClass = (invalid: boolean) =>
-  `mt-2 w-full rounded-[10px] border bg-room/60 px-4 py-3 text-[16px] outline-none transition-colors focus:border-lamp ${
+  `mt-2 w-full rounded-[10px] border bg-room px-4 py-3 text-[16px] outline-none transition-colors focus:border-lamp ${
     invalid ? 'border-red-400' : 'border-paper/25'
   }`;
 

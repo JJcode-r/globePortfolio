@@ -93,7 +93,7 @@ const ProjectMedia: React.FC<{ project: ProjectEntry }> = ({ project }) => {
       {/* Desktop frame + overlapped phone, sm and up */}
       <div className="relative isolate hidden sm:block">
         <div
-          className="screen-glow -z-10 opacity-60"
+          className="screen-glow -z-10 opacity-35"
           style={{ backgroundImage: `url(/work/${project.slug}-glow.webp)` }}
         />
         <div className="relative overflow-hidden rounded-xl bg-black shadow-[0_0_0_1px_rgb(255_255_255/0.14)]">
@@ -181,11 +181,11 @@ const ProjectSection: React.FC<{ project: ProjectEntry }> = ({ project }) => (
             key={block.heading}
             className={`${spans ? 'md:col-span-2' : ''}`}
           >
-            <h3 className="text-[1.05rem] font-semibold tracking-[-0.01em] text-paper">
+            <h3 className="text-[1.1875rem] font-semibold leading-snug tracking-[-0.015em] text-paper">
               {block.heading}
             </h3>
             <p
-              className={`mt-3 text-[15px] leading-[1.8] text-paper/75 ${
+              className={`mt-3 text-[16px] leading-[1.7] text-paper/75 ${
                 spans ? 'max-w-[82ch]' : ''
               }`}
             >
@@ -215,7 +215,7 @@ const ProjectsPage: React.FC = () => {
     }
     // Wait a frame so layout has settled before measuring.
     requestAnimationFrame(() => {
-      document.getElementById(slug)?.scrollIntoView({ block: 'start' });
+      document.getElementById(slug)?.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   }, [hash]);
 
@@ -238,7 +238,7 @@ const ProjectsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen text-paper">
+    <div className="min-h-screen overflow-x-clip text-paper">
       {/* Top bar */}
       <header className="sticky top-0 z-40 bg-room/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-4">
@@ -268,9 +268,8 @@ const ProjectsPage: React.FC = () => {
             The work, and what it cost to get right.
           </h1>
           <p className="max-w-[46ch] text-[1.0625rem] leading-[1.8] text-paper/75 lg:pb-2">
-            Six projects spanning payment infrastructure, financial ledgers and social
-            commerce. Each entry includes what I built, and the production problems that
-            only appear once real money is moving.
+            Client work ships as GlobeTheDev. My own products ship as Gemynd. Each entry says
+            what I built and what went wrong on the way.
           </p>
         </div>
 

@@ -9,16 +9,17 @@ const Hero = ({ onHire, onProject }: { onHire: () => void; onProject: () => void
           alt="Joshua Igburu, standing with his hands in his pockets"
           width="580"
           height="1404"
+          className="arrive"
           fetchPriority="high"
         />
       </div>
 
       <div className="relative -mt-8 px-5 pb-10 sm:px-10 lg:mt-auto lg:pb-16">
-        <h1 className="max-w-[11ch] text-[clamp(2rem,10.6vw,2.9rem)] leading-[1] lg:text-[clamp(3.4rem,5.3vw,5.25rem)]">
+        <h1 className="rise max-w-[11ch] text-[clamp(2rem,10.6vw,2.9rem)] leading-[1] lg:text-[clamp(3.4rem,5.3vw,5.25rem)]">
           {HERO.headline}
         </h1>
-        <p className="mt-6 max-w-[44ch] text-[1.0625rem] leading-[1.6]">{HERO.pitch}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <p className="rise mt-6 max-w-[44ch] text-[1.0625rem] leading-[1.6]">{HERO.pitch}</p>
+        <div className="rise mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <button
             type="button"
             onClick={onHire}

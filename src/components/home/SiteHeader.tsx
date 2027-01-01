@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 
 const LINKS = [
   { label: 'About', href: '#about' },
-  { label: 'Code', href: '#code' },
   { label: 'Work', href: '#work' },
+  { label: 'Code', href: '#code' },
 ];
 
 const linkClass = 'text-[15px] transition-opacity hover:opacity-70';

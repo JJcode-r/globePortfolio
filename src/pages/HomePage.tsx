@@ -30,8 +30,8 @@ const HomePage = () => {
       <main>
         <Hero onHire={() => contact('employer')} onProject={() => contact('freelance')} />
         <About />
-        <Code />
         <Work />
+        <Code />
         <Contact audience={audience} onAudienceChange={setAudience} />
       </main>
       <SiteFooter />

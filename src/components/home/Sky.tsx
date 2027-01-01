@@ -34,6 +34,21 @@ const STARS = Array.from({ length: 90 }, (_, i) => {
   };
 });
 
+/** The bright ones. Each twinkles at its own pace. */
+const BRIGHT = Array.from({ length: 48 }, (_, i) => {
+  const spread = (step: number) => ((i + 7) * step) % 1;
+  return {
+    left: `${spread(0.754877) * 100}%`,
+    top: `${spread(0.56984) * 100}%`,
+    width: 2 + Math.round(spread(0.38197) * 2),
+    animationDuration: `${2.6 + spread(0.2763) * 2.6}s`,
+    animationDelay: `${spread(0.6180339) * -5}s`,
+  };
+});
+
+/** The sun makes its entrance once per page load, not on every return to the homepage. */
+let arrived = false;
+
 const unit = (value: number) => Math.min(Math.max(value, 0), 1);
 const GLIDE = { stiffness: 45, damping: 18, restDelta: 0.0005 };
 
@@ -50,7 +65,9 @@ const Sky = () => {
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.sky = 'day';
+    root.toggleAttribute('data-intro', !arrived && !window.location.hash);
     return () => {
+      delete root.dataset.intro;
       delete root.dataset.sky;
       delete root.dataset.scrolled;
     };
@@ -108,7 +125,12 @@ const Sky = () => {
     <div aria-hidden="true" className="sky">
       <div className="sky-day">
         <motion.div className="sky-body" style={sun}>
-          <div className="sun" />
+          <div
+            className="sun"
+            onAnimationEnd={() => {
+              arrived = true;
+            }}
+          />
         </motion.div>
       </div>
       <div className="sky-night">
@@ -117,6 +139,9 @@ const Sky = () => {
             <circle key={star.x} cx={star.x} cy={star.y} r={star.r} opacity={star.opacity} />
           ))}
         </svg>
+        {BRIGHT.map((star) => (
+          <span key={star.left} className="star" style={star} />
+        ))}
         <motion.div className="sky-body" style={moon}>
           <img src="/moon.webp" alt="" width="360" height="360" className="moon" />
         </motion.div>

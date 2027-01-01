@@ -19,42 +19,14 @@ export const SCENES: Record<string, string[]> = {
   ],
 };
 
-export const ABOUT = {
-  lead: "I'm a computer science student at Federal University Otuoke. I build production software in the same hours other people study it.",
-  body: [
-    'My instinct is to go deeper, not around. Problems get understood before they get closed.',
-    'I work under two names. GlobeTheDev handles client work: websites, web apps and platforms for businesses across Nigeria and internationally. Gemynd is where I build the products I want to exist, from webhook monitoring to community intelligence.',
-    'I am available now for engineering roles and freelance work.',
-  ],
-};
+export const ABOUT =
+  "I'm a computer science student at Federal University Otuoke. I build production software in the same hours other people study it.";
 
-export type Service = {
-  title: string;
-  body: string;
-  tools: string[];
-};
-
-export const SERVICES: Service[] = [
-  {
-    title: 'Payment systems',
-    body: "Webhook verification, idempotent crediting, retry logic and reconciliation dashboards. I've debugged wallet credits that never landed and built the admin tooling to catch them before support tickets arrive.",
-    tools: ['Paystack', 'Flutterwave', 'HMAC verification', 'double entry ledgers'],
-  },
-  {
-    title: 'Full stack products',
-    body: 'APIs at the edge, relational data modelling and the frontend on top. Systems designed for production, not demos.',
-    tools: ['Cloudflare Workers', 'Hono', 'D1', 'Drizzle', 'PostgreSQL', 'Next.js', 'TypeScript'],
-  },
-  {
-    title: 'SaaS architecture',
-    body: 'Shared packages, multi tenant design, background jobs and caching: the boring decisions that let products scale without rewrites.',
-    tools: ['Turborepo', 'pnpm workspaces', 'KV', 'Queues', 'Redis', 'Claude API'],
-  },
-  {
-    title: 'Websites and landing pages',
-    body: 'Editorial layouts and considered motion, built to load fast and lead visitors to one clear action.',
-    tools: ['React', 'Tailwind CSS', 'GSAP', 'Motion'],
-  },
+export const SERVICES = [
+  { title: 'Payment systems', line: 'Paystack, Flutterwave, wallets, refunds and reconciliation.' },
+  { title: 'Full stack products', line: 'TypeScript, Next.js, Cloudflare Workers and PostgreSQL.' },
+  { title: 'SaaS architecture', line: 'Many customers on one codebase, with queues and caching.' },
+  { title: 'Websites', line: 'Fast pages that lead visitors to one clear action.' },
 ];
 
 export const CONTACT_EMAIL = 'globetechwrld@gmail.com';

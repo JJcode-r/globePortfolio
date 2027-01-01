@@ -160,7 +160,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  transform: translate(var(--tall-x), var(--tall-y));
+  --at-x: var(--tall-x);
+  --at-y: var(--tall-y);
+  transform: translate(var(--at-x), var(--at-y));
 }
 
 .sun,
@@ -174,19 +176,110 @@
 }
 
 .sun {
+  position: relative;
   background: radial-gradient(circle, #fff8dc, #ffebae);
+}
+
+.sun::before,
+.sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.sun::before {
+  background: #9ca3af;
+  opacity: 0;
+}
+
+.sun::after {
+  z-index: -1;
   box-shadow: 0 0 90px 24px rgb(255 236 176 / 0.4);
-  animation: sunrise 1800ms var(--ease-out-strong) both;
+}
+
+.star {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+[data-sky='day'] .star {
+  animation-play-state: paused;
 }
 
 .moon {
   box-shadow: 0 0 60px 6px rgb(150 175 235 / 0.16);
 }
 
-@keyframes sunrise {
+/* The entrance: a grey sun in the middle of an empty page crosses to its corner,
+   warms up on the way, and the page follows it in. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] .sun {
+    animation: sun-cross 2600ms cubic-bezier(0.87, 0, 0.13, 1) both;
+  }
+
+  [data-intro] .sun::before {
+    animation: fade-out 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 700ms both;
+  }
+
+  [data-intro] .sun::after {
+    animation: fade-in 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1000ms both;
+  }
+
+  [data-intro] .arrive {
+    animation: fade-in 1100ms ease 1400ms both;
+  }
+
+  [data-intro] .rise {
+    animation: rise 1200ms var(--ease-out-strong) 1650ms both;
+  }
+
+  [data-intro] .rise + .rise {
+    animation-delay: 1850ms;
+  }
+
+  [data-intro] .rise + .rise + .rise {
+    animation-delay: 2000ms;
+  }
+}
+
+@keyframes sun-cross {
+  from {
+    transform: translate(calc(50vw - var(--at-x)), calc(50vh - var(--at-y)));
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(70px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 0.2;
+    transform: scale(0.7);
   }
 }
 
@@ -238,7 +331,8 @@
   }
 
   .sky-body {
-    transform: translate(var(--wide-x), var(--wide-y));
+    --at-x: var(--wide-x);
+    --at-y: var(--wide-y);
   }
 }
 
@@ -248,7 +342,7 @@
     transition: none;
   }
 
-  .sun {
+  .star {
     animation: none;
   }
 }
@@ -297,8 +391,15 @@
   transition: transform 500ms var(--ease-slow);
 }
 
-.dark-screen:is(:hover, :focus-within) {
+.dark-screen[data-lit],
+.dark-screen:focus-within {
   --on: 1;
+}
+
+@media (hover: hover) {
+  .dark-screen:hover {
+    --on: 1;
+  }
 }
 
 .dark-glass {
@@ -309,13 +410,20 @@
   box-shadow: inset 0 0 0 1px rgb(241 236 228 / 0.13);
 }
 
-.dark-glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 90% at 50% 105%, rgb(255 191 134 / 0.34), rgb(255 191 134 / 0.05) 62%, transparent);
+/* Switches on the way an old screen does: a bright line that opens to the full picture. */
+.dark-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top;
   opacity: var(--on);
-  transition: opacity 450ms ease;
+  clip-path: inset(calc(49.5% * (1 - var(--on))) 0);
+  filter: brightness(calc(1 + 1.2 * (1 - var(--on))));
+  transition:
+    clip-path 420ms var(--ease-slow),
+    filter 600ms ease,
+    opacity 140ms ease;
 }
 
 .dark-glass + .dark-glass {
@@ -326,17 +434,35 @@
   height: 100%;
   transform: scaleY(-1);
   filter: blur(4px);
-  opacity: calc(0.3 + var(--on) * 0.45);
-  transition: opacity 450ms ease;
+  opacity: 0.34;
   mask-image: linear-gradient(to top, #000, transparent 34%);
 }
 
 @media (min-width: 1024px) {
+  .dark-shot {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .dark-copy {
+    opacity: calc(1 - var(--on));
+    transition: opacity 200ms ease;
+  }
+
   .dark-screen {
-    transform: translateZ(var(--z)) rotateY(var(--turn));
+    transform: translateX(0) translateZ(var(--z)) rotateY(var(--turn));
   }
 
   .dark-screen:is(:hover, :focus-within) {
-    transform: translateZ(calc(var(--z) + 50px)) rotateY(calc(var(--turn) * 0.5));
+    z-index: 1;
+    transform: translateX(var(--in)) translateZ(calc(var(--z) + 90px)) rotateY(calc(var(--turn) * 0.25));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-screen,
+  .dark-shot {
+    transition: none;
   }
 }

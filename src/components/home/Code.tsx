@@ -6,7 +6,7 @@ const Code = () => {
   const [from, to] = NOTES[active].lines;
 
   return (
-    <section id="code" className="mx-auto max-w-[1440px] px-5 pb-32 text-ink sm:px-10 lg:pb-48">
+    <section id="code" className="mx-auto max-w-[1440px] px-5 py-24 text-ink sm:px-10 lg:py-36">
       <div>
         <h2 className="max-w-[18ch] text-[clamp(2rem,3.6vw,3.5rem)]">
           This is what stops a wallet being credited twice
@@ -17,7 +17,7 @@ const Code = () => {
             <pre
               tabIndex={0}
               aria-label="Wallet credit code"
-              className="-mx-5 overflow-x-auto font-mono text-[13px] leading-[1.95] sm:-mx-10 lg:mx-0 lg:text-[15px]"
+              className="-mx-5 overflow-x-auto bg-room py-4 font-mono text-[13px] leading-[1.95] sm:-mx-10 lg:mx-0 lg:rounded-[12px] lg:text-[15px]"
             >
               <code className="block w-max min-w-full">
                 {CODE.map((line, i) => {
@@ -75,7 +75,7 @@ const Code = () => {
                   >
                     {note.title}
                   </span>
-                  <span className="mt-3 block max-w-[44ch] text-[16px] leading-[1.65] text-ink/75">
+                  <span className="mt-2 block max-w-[40ch] text-[16px] leading-[1.65] text-ink/75">
                     {note.body}
                   </span>
                 </button>

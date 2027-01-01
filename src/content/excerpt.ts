@@ -27,17 +27,17 @@ export const CODE = `try {
 export const NOTES = [
   {
     title: 'All three writes, or none',
-    body: 'The event, the transaction and the balance go in as one batch. A crash halfway through cannot leave them disagreeing.',
+    body: 'A crash halfway through cannot leave the balance wrong.',
     lines: [1, 13],
   },
   {
     title: 'The database rejects repeats',
-    body: 'References are unique. If two copies of a webhook race each other, the second insert fails and the whole batch goes with it.',
+    body: 'If the same payment arrives twice, the second one fails and no money moves.',
     lines: [15, 17],
   },
   {
     title: 'Real failures stay loud',
-    body: 'Anything that is not a repeat is thrown, so it is never reported back as a success.',
+    body: 'Anything else is thrown, never reported back as a success.',
     lines: [18, 18],
   },
 ];
