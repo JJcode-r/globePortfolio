@@ -6,6 +6,9 @@ const FIGURE = '/portrait/figure.webp';
 const RELIEF = '/portrait/relief.webp';
 const PHOTO_RATIO = 580 / 1404;
 const MAX_PIXEL_RATIO = 1.5;
+// Below about 25 frames a second the canvas drops resolution, never under half.
+const SLOW_FRAME_MS = 40;
+const SLOW_FRAME_LIMIT = 20;
 
 type Colour = [number, number, number];
 export type Light = { key: Colour; rim: Colour };
@@ -126,7 +129,8 @@ const StudioPortrait = ({
       gl.uniform1i(at('uRelief'), 1);
       gl.uniform1f(at('uRimSide'), -side);
 
-      let ratio = 1;
+      let quality = 1;
+      let slowFrames = 0;
       const rest = { x: side * 0.34, y: -0.2 };
       const lamp = { ...rest };
       const target = { ...rest };
@@ -136,7 +140,7 @@ const StudioPortrait = ({
       let request = 0;
 
       const resize = () => {
-        ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+        const ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO) * quality;
         canvas.width = Math.round(box.clientWidth * ratio);
         canvas.height = Math.round(box.clientHeight * ratio);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -173,6 +177,12 @@ const StudioPortrait = ({
       };
 
       const loop = (now: number) => {
+        slowFrames = now - last > SLOW_FRAME_MS ? slowFrames + 1 : 0;
+        if (slowFrames > SLOW_FRAME_LIMIT && quality > 0.5) {
+          quality = Math.max(quality * 0.75, 0.5);
+          slowFrames = 0;
+          resize();
+        }
         draw(now);
         request = requestAnimationFrame(loop);
       };
