@@ -13,6 +13,22 @@ export const ABOUT = {
   ],
 };
 
+/** Production problems from the GoBig case study, paired with what they became. */
+export const LEDGER = [
+  {
+    broke: 'The webhook said OK. The customer\'s money never arrived.',
+    became: 'A reconciliation dashboard that lets the client audit and put right every affected payment.',
+  },
+  {
+    broke: 'A supplier listed stock it would not sell.',
+    became: 'A system that remembers refusals and learns from real orders, not supplier statistics.',
+  },
+  {
+    broke: 'Providers time out without saying what happened.',
+    became: 'Orders held for review with the charge kept, instead of a guess.',
+  },
+];
+
 export type Service = {
   title: string;
   body: string;

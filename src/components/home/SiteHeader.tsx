@@ -8,15 +8,15 @@ const LINKS = [
   { label: 'About', href: '#about' },
 ];
 
-const linkClass = 'text-[15px] text-neutral-600 transition-colors hover:text-neutral-950';
+const linkClass = 'text-[15px] font-medium underline-offset-[6px] hover:underline';
 
 const SiteHeader = ({ onHire }: { onHire: () => void }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-900/10 bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-6">
-        <a href="#top" className="font-display text-[1.35rem] font-semibold tracking-[-0.02em]">
+    <header className="sticky top-0 z-40 bg-gold text-neutral-950">
+      <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-10">
+        <a href="#top" className="font-display text-[1.4rem] font-semibold tracking-[-0.02em]">
           Joshua Igburu
         </a>
 
@@ -35,7 +35,7 @@ const SiteHeader = ({ onHire }: { onHire: () => void }) => {
           <button
             type="button"
             onClick={onHire}
-            className="pressable rounded-full bg-gold px-5 py-2.5 text-[14px] font-semibold text-neutral-950 hover:bg-yellow-300"
+            className="pressable rounded-full bg-neutral-950 px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-neutral-800"
           >
             Hire me
           </button>
@@ -54,22 +54,21 @@ const SiteHeader = ({ onHire }: { onHire: () => void }) => {
       </div>
 
       {open && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          className="border-t border-neutral-900/10 px-6 py-2 md:hidden"
-        >
+        <nav id="mobile-menu" aria-label="Mobile" className="px-5 pb-5 md:hidden">
           {LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block py-3.5 text-[17px] text-neutral-800"
+              className="block py-2 font-display text-[2rem] font-semibold tracking-[-0.02em]"
             >
               {link.label}
             </a>
           ))}
-          <Link to="/projects" className="block py-3.5 text-[17px] text-neutral-800">
+          <Link
+            to="/projects"
+            className="block py-2 font-display text-[2rem] font-semibold tracking-[-0.02em]"
+          >
             Case studies
           </Link>
         </nav>

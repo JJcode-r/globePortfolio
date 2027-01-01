@@ -246,11 +246,11 @@ const ProjectsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-neutral-900/10 bg-white/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 bg-gold">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[15px] text-neutral-600 transition-colors hover:text-neutral-900"
+            className="inline-flex items-center gap-2 text-[15px] font-medium text-neutral-950 underline-offset-[6px] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to portfolio
@@ -258,7 +258,7 @@ const ProjectsPage: React.FC = () => {
           <Link
             to="/#contact"
             state={{ audience: 'freelance' }}
-            className="rounded-full bg-yellow-400 px-5 py-2 text-[13px] font-semibold text-neutral-950 transition-colors hover:bg-yellow-300"
+            className="pressable rounded-full bg-neutral-950 px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-neutral-800"
           >
             Start a project
           </Link>

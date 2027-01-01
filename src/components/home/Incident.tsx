@@ -1,97 +1,81 @@
-import { useInView, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
 const COLUMNS = 29;
-const SQUARES = 377;
-const SURVIVOR = Math.floor(SQUARES / 2);
+const BLOCKS = 377;
+// Lands in clear space in both grids: right of the copy on desktop, below it on phones.
+const SURVIVOR = 314;
 
-const waits = Array.from({ length: SQUARES }, (_, i) => {
+const waits = Array.from({ length: BLOCKS }, (_, i) => {
   const dx = (i % COLUMNS) - (SURVIVOR % COLUMNS);
   const dy = Math.floor(i / COLUMNS) - Math.floor(SURVIVOR / COLUMNS);
-  return Math.round((16 - Math.hypot(dx, dy)) * 45);
+  return Math.round((26 - Math.hypot(dx, dy)) * 32);
 });
 
 const Incident = () => {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(gridRef, { once: true, amount: 0.5 });
+  const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const [fixed, setFixed] = useState(false);
-  const touched = useRef(false);
-
-  useEffect(() => {
-    if (!inView || reduceMotion) return;
-    const timer = window.setTimeout(() => {
-      if (!touched.current) setFixed(true);
-    }, 1600);
-    return () => window.clearTimeout(timer);
-  }, [inView, reduceMotion]);
-
-  const choose = (value: boolean) => {
-    touched.current = true;
-    setFixed(value);
-  };
+  const [collapsed, setCollapsed] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setCollapsed(v > 0.3));
+  const fixed = collapsed || Boolean(reduceMotion);
 
   return (
-    <section id="incident" className="bg-night text-white">
-      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-6 py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-28">
-        <div>
-          <h2 className="text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-            753 million database reads, overnight
-          </h2>
-          <p className="mt-6 max-w-[48ch] text-[1.0625rem] leading-[1.7] text-white/75">
-            GoBig was live when its read count exploded. I didn't restart it and hope. I traced it to
-            an unconditional scheduled job combined with a broken pagination cache key,
-            fixed both, and added a layer to stop it happening again.
+    <section ref={ref} id="incident" className={reduceMotion ? 'bg-night' : 'h-[240vh] bg-night'}>
+      <div className="sticky top-[68px] h-[calc(100dvh-68px)] min-h-[560px] overflow-hidden">
+        <div
+          className={`mx-auto flex h-full max-w-[1400px] flex-col px-5 pt-10 text-white transition-opacity sm:px-10 md:justify-center md:pt-0 ${
+            fixed ? 'opacity-100 delay-500 duration-700' : 'opacity-0 duration-200'
+          }`}
+        >
+          <p className="font-display text-[clamp(3.6rem,11vw,10rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-gold">
+            2 million
+          </p>
+          <p className="mt-7 max-w-[46ch] text-[1.125rem] leading-[1.65] text-white/85 lg:text-[1.25rem]">
+            I didn't restart GoBig and hope. I traced it to an unconditional scheduled job combined
+            with a broken pagination cache key, fixed both, and added a layer to stop it happening
+            again.
+          </p>
+          <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.6] text-white/70">
+            Every block was two million row reads. The one still here is what the same database
+            reads now.
           </p>
           <Link
             to="/projects#gobig"
-            className="group mt-8 inline-flex items-center gap-2 text-[16px] font-medium text-gold"
+            tabIndex={fixed ? 0 : -1}
+            className="mt-7 w-fit text-[16px] font-semibold text-gold underline decoration-2 underline-offset-[7px] hover:text-white"
           >
-            Read the GoBig case study
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+            Read how I found it
           </Link>
         </div>
 
-        <div>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-5">
-            <p aria-live="polite" className="font-display text-[clamp(2.2rem,4.4vw,3.3rem)] leading-none font-semibold tracking-[-0.03em] text-gold">
-              {fixed ? '2 million' : '753 million'}
-            </p>
-            <div role="group" aria-label="Database reads" className="flex rounded-full bg-white/10 p-1">
-              {[
-                { label: 'Before', value: false },
-                { label: 'After the fix', value: true },
-              ].map((option) => (
-                <button
-                  key={option.label}
-                  type="button"
-                  aria-pressed={fixed === option.value}
-                  onClick={() => choose(option.value)}
-                  className={`pressable rounded-full px-4 py-2 text-[14px] font-medium ${
-                    fixed === option.value ? 'bg-white text-night' : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div ref={gridRef} className="reads" data-fixed={fixed} aria-hidden="true">
-            {waits.map((wait, i) => (
-              <span
-                key={i}
-                data-survivor={i === SURVIVOR ? '' : undefined}
-                style={{ '--wait': `${fixed ? wait : 0}ms` } as CSSProperties}
-              />
-            ))}
-          </div>
-          <p className="mt-5 text-[14px] text-white/60">Each square is two million row reads.</p>
+        <div
+          className="blocks pointer-events-none absolute inset-0"
+          data-fixed={fixed}
+          aria-hidden="true"
+        >
+          {waits.map((wait, i) => (
+            <span
+              key={i}
+              data-survivor={i === SURVIVOR ? '' : undefined}
+              style={{ '--wait': `${fixed ? wait : 0}ms` } as CSSProperties}
+            />
+          ))}
         </div>
+
+        <h2
+          className={`pointer-events-none absolute inset-0 mx-auto flex max-w-[1400px] flex-col justify-center px-5 text-night transition-opacity duration-300 sm:px-10 ${
+            fixed ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          <span className="text-[clamp(4rem,15.5vw,15rem)] font-semibold leading-[0.85] tracking-[-0.055em]">
+            753 million
+          </span>
+          <span className="mt-6 w-fit bg-gold py-1 pr-4 text-[clamp(1.6rem,3.4vw,3.2rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+            database reads, overnight
+          </span>
+        </h2>
       </div>
     </section>
   );

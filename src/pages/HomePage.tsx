@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import About from '../components/home/About';
-import Capabilities from '../components/home/Capabilities';
 import Code from '../components/home/Code';
 import Contact, { type Audience } from '../components/home/Contact';
 import Hero from '../components/home/Hero';
 import Incident from '../components/home/Incident';
+import Ledger from '../components/home/Ledger';
 import SiteFooter from '../components/home/SiteFooter';
 import SiteHeader from '../components/home/SiteHeader';
 import Work from '../components/home/Work';
@@ -30,9 +30,9 @@ const HomePage = () => {
       <main>
         <Hero onHire={() => contact('employer')} onProject={() => contact('freelance')} />
         <Incident />
+        <Ledger />
         <Work />
         <Code />
-        <Capabilities />
         <About />
         <Contact audience={audience} onAudienceChange={setAudience} />
       </main>
