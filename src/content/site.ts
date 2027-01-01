@@ -1,7 +1,22 @@
 export const HERO = {
-  headline: 'I find the quiet failures in software that moves money.',
+  headline: 'I build software that handles real money.',
   pitch:
-    "I'm Joshua, a full stack engineer in Nigeria, also known as Globe the Dev. I build payment integrations, product infrastructure and client platforms, from zero to production, for teams anywhere.",
+    "I'm Joshua Igburu, a full stack engineer in Nigeria. I take payments, platforms and products from an empty repo to live customers.",
+};
+
+/** What each live project says while its screen is lit. One thought per line. */
+export const SCENES: Record<string, string[]> = {
+  gobig: [
+    'A marketplace where customers pay from a wallet, so every naira has to add up.',
+    'Then its database reads exploded to 753 million rows.',
+    'I traced it to a scheduled job with no conditions and a broken cache key.',
+    'I fixed both. The reads fell to 2 million.',
+  ],
+  thrivewitht: [
+    'A wellness business in Australia needed one page that books calls.',
+    'Booking, forms and search worked from day one. No revision rounds.',
+    '“I couldn’t be happier with the results and how well it converts!”',
+  ],
 };
 
 export const ABOUT = {
@@ -12,22 +27,6 @@ export const ABOUT = {
     'I am available now for engineering roles and freelance work.',
   ],
 };
-
-/** Production problems from the GoBig case study, paired with what they became. */
-export const LEDGER = [
-  {
-    broke: 'The webhook said OK. The customer\'s money never arrived.',
-    became: 'A reconciliation dashboard that lets the client audit and put right every affected payment.',
-  },
-  {
-    broke: 'A supplier listed stock it would not sell.',
-    became: 'A system that remembers refusals and learns from real orders, not supplier statistics.',
-  },
-  {
-    broke: 'Providers time out without saying what happened.',
-    became: 'Orders held for review with the charge kept, instead of a guess.',
-  },
-];
 
 export type Service = {
   title: string;

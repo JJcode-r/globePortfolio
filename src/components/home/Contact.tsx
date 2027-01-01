@@ -25,8 +25,8 @@ const validate = (values: Values, audience: Audience) => {
 };
 
 const inputClass = (invalid: boolean) =>
-  `w-full border-b-2 bg-transparent py-2.5 text-[1.25rem] outline-none transition-colors focus:bg-white/40 ${
-    invalid ? 'border-red-800' : 'border-neutral-950'
+  `mt-2 w-full rounded-[10px] border bg-room/60 px-4 py-3 text-[16px] outline-none transition-colors focus:border-lamp ${
+    invalid ? 'border-red-400' : 'border-paper/25'
   }`;
 
 const Labelled = ({
@@ -46,7 +46,7 @@ const Labelled = ({
     </label>
     {children}
     {error && (
-      <p id={`${id}-error`} className="mt-1.5 text-[14px] font-medium text-red-800">
+      <p id={`${id}-error`} className="mt-1.5 text-[14px] text-red-300">
         {error}
       </p>
     )}
@@ -119,41 +119,26 @@ const Contact = ({
   };
 
   return (
-    <section id="contact" className="relative bg-gold text-neutral-950">
-      <div className="mx-auto grid max-w-[1400px] gap-x-20 gap-y-12 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:py-28">
-        <div>
-          <h2 aria-label="Let's talk money"
-            className="text-[clamp(4rem,10vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
-          >
-            <span aria-hidden="true">
-              Let's talk{' '}
-              <span className="whitespace-nowrap">
-                m
-                <span className="coin-slot relative bg-neutral-950">
-                  <span className="absolute inset-0 grid place-items-center font-sans text-[0.3em] leading-none tracking-normal text-gold">
-                    ₦
-                  </span>
-                </span>
-                ney.
-              </span>
-            </span>
+    <section id="contact" className="relative bg-[radial-gradient(70%_60%_at_72%_0%,rgb(255_191_134/0.17),transparent)]">
+      <div className="mx-auto grid max-w-[1440px] gap-x-20 gap-y-12 px-5 py-24 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:py-36">
+        <div className="flex flex-col">
+          <h2 className="max-w-[12ch] text-[clamp(2.4rem,4.6vw,4.5rem)] leading-[1.02]">
+            {hiring ? 'Tell me about the role' : 'Tell me what you want built'}
           </h2>
-          <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-[1.7]">
-            I read every message myself and reply within a day or two. If you'd rather use email,
-            write to{' '}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="font-semibold underline decoration-2 underline-offset-4"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            .
+          <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-[1.7] text-paper/75">
+            I read every message myself and reply within a day or two.
           </p>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="link mt-10 w-fit text-[clamp(1.2rem,1.9vw,1.75rem)] font-medium tracking-[-0.025em] lg:mt-auto"
+          >
+            {CONTACT_EMAIL}
+          </a>
         </div>
 
         {status === 'sent' ? (
           <div role="status">
-            <p className="font-display text-[1.9rem] font-semibold tracking-[-0.02em]">
+            <p className="text-[1.75rem] font-medium tracking-[-0.03em]">
               Sent. Thank you.
             </p>
             <p className="mt-3 text-[1.0625rem]">
@@ -162,17 +147,17 @@ const Contact = ({
             <button
               type="button"
               onClick={() => setStatus('idle')}
-              className="pressable mt-7 rounded-full border-2 border-neutral-950 px-6 py-3 text-[15px] font-semibold hover:bg-neutral-950 hover:text-white"
+              className="btn mt-7 border border-paper/30 hover:border-paper"
             >
               Send another message
             </button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="grid content-start gap-8">
+          <form onSubmit={submit} noValidate className="grid content-start gap-6">
             <div
               role="group"
               aria-label="What is this about?"
-              className="grid grid-cols-2 rounded-full border-2 border-neutral-950 p-1"
+              className="grid grid-cols-2 rounded-[12px] bg-paper/[0.07] p-1"
             >
               {(
                 [
@@ -185,8 +170,8 @@ const Contact = ({
                   type="button"
                   aria-pressed={audience === value}
                   onClick={() => switchAudience(value)}
-                  className={`pressable rounded-full py-2.5 text-[15px] font-semibold ${
-                    audience === value ? 'bg-neutral-950 text-white' : 'hover:bg-neutral-950/10'
+                  className={`pressable rounded-[9px] py-2.5 text-[15px] font-semibold ${
+                    audience === value ? 'bg-paper text-room' : 'text-paper/75 hover:text-paper'
                   }`}
                 >
                   {label}
@@ -194,7 +179,7 @@ const Contact = ({
               ))}
             </div>
 
-            <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
               <Labelled id="fullName" label="Your name" error={errors.fullName}>
                 <input {...field('fullName')} autoComplete="name" />
               </Labelled>
@@ -210,13 +195,9 @@ const Contact = ({
                   <input {...field('context')} autoComplete="organization" />
                 ) : (
                   <select {...field('context')}>
-                    <option value="">
-                      Choose one
-                    </option>
+                    <option value="">Choose one</option>
                     {PROJECT_TYPES.map((option) => (
-                      <option key={option}>
-                        {option}
-                      </option>
+                      <option key={option}>{option}</option>
                     ))}
                   </select>
                 )}
@@ -226,13 +207,9 @@ const Contact = ({
                   <input {...field('detail')} />
                 ) : (
                   <select {...field('detail')}>
-                    <option value="">
-                      Choose one
-                    </option>
+                    <option value="">Choose one</option>
                     {BUDGETS.map((option) => (
-                      <option key={option}>
-                        {option}
-                      </option>
+                      <option key={option}>{option}</option>
                     ))}
                   </select>
                 )}
@@ -244,11 +221,11 @@ const Contact = ({
               label={hiring ? 'What would this role own?' : 'What do you want built or fixed?'}
               error={errors.message}
             >
-              <textarea {...field('message')} rows={3} />
+              <textarea {...field('message')} rows={5} />
             </Labelled>
 
             {status === 'failed' && (
-              <p role="alert" className="text-[15px] font-semibold text-red-800">
+              <p role="alert" className="text-[15px] text-red-300">
                 That didn't send. Try again, or email me directly.
               </p>
             )}
@@ -256,7 +233,7 @@ const Contact = ({
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="pressable inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-neutral-950 px-8 py-4 text-[16px] font-semibold text-white hover:bg-neutral-800 disabled:cursor-wait disabled:opacity-70"
+              className="btn gap-2 bg-paper px-8 text-room hover:bg-white justify-self-start disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending' : 'Send message'}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

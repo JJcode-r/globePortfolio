@@ -1,40 +1,45 @@
 import { ABOUT, SERVICES } from '../../content/site';
+import StudioPortrait, { type Framing, type Light } from './StudioPortrait';
 
-const PORTRAIT = 'https://pub-b5a150bb321345d8b75dc53ad13f4d10.r2.dev/portfolioHero2.webp';
+const WINDOW_LIGHT: Light = { key: [0.86, 0.9, 1], rim: [1, 0.6, 0.32] };
+
+const framing: Framing = (width, height) => ({
+  x: width * 0.5,
+  y: height * 0.3,
+  height: Math.max(height * 2.1, width * 2.3),
+});
 
 const About = () => (
-  <section id="about" className="grid lg:grid-cols-2">
-    <div className="bg-[#2b2f33]">
-      <div className="aspect-[4/5] overflow-hidden lg:sticky lg:top-[68px] lg:aspect-auto lg:h-[calc(100dvh-68px)]">
-        <img
-          src={PORTRAIT}
-          alt="Joshua Igburu"
-          width={1120}
-          height={1404}
-          loading="lazy"
-          className="h-full w-full origin-[50%_8%] scale-[1.25] object-cover object-top"
-        />
-      </div>
+  <section id="about" className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+    <div className="relative">
+      <StudioPortrait
+        framing={framing}
+        light={WINDOW_LIGHT}
+        side={-1}
+        className="relative aspect-[4/5] [mask-image:linear-gradient(to_top,transparent,#000_28%)] lg:sticky lg:top-0 lg:aspect-auto lg:h-svh lg:[mask-image:linear-gradient(to_left,transparent,#000_26%)]"
+      />
     </div>
 
-    <div className="px-5 py-16 sm:px-10 lg:max-w-[700px] lg:px-14 lg:py-24">
-      <h2 className="text-[clamp(2rem,3.5vw,3.3rem)] font-semibold leading-[1.06] tracking-[-0.035em] [text-wrap:pretty]">
+    <div className="px-5 py-20 sm:px-10 lg:py-36 lg:pl-16">
+      <h2 className="text-[clamp(1.75rem,2.7vw,2.6rem)] leading-[1.16] [text-wrap:pretty]">
         {ABOUT.lead}
       </h2>
-      <div className="mt-8 space-y-5 text-[1.0625rem] leading-[1.7] text-neutral-800">
+      <div className="mt-8 max-w-[58ch] space-y-5 text-[1.0625rem] leading-[1.7] text-paper/75">
         {ABOUT.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
 
-      <h3 className="mt-14 text-[1.5rem] font-semibold tracking-[-0.02em]">What you can hand me</h3>
-      <dl className="mt-5">
+      <h3 className="mt-20 text-[1.75rem]">What you can hand me</h3>
+      <dl className="mt-7">
         {SERVICES.map((service) => (
-          <div key={service.title} className="border-t border-neutral-950 py-5">
-            <dt className="text-[17px] font-semibold">{service.title}</dt>
-            <dd className="mt-1.5 text-[16px] leading-[1.6] text-neutral-800">
-              {service.body}{' '}
-              <span className="text-neutral-600">{service.tools.join(', ')}.</span>
+          <div key={service.title} className="border-t border-paper/15 py-7">
+            <dt className="text-[1.1875rem] font-semibold tracking-[-0.015em]">{service.title}</dt>
+            <dd className="mt-2.5 max-w-[58ch] text-[16px] leading-[1.65] text-paper/75">
+              {service.body}
+              <span className="mt-2.5 block font-mono text-[13px] leading-[1.7] text-paper/65">
+                {service.tools.join(', ')}
+              </span>
             </dd>
           </div>
         ))}

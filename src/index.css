@@ -1,21 +1,20 @@
-@import "tailwindcss";
-
-@custom-variant tall (@media (min-width: 1024px) and (min-height: 680px));
+@import 'tailwindcss';
 
 @theme {
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-display: 'Newsreader', Georgia, serif;
+  --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-night: #0d1b2a;
-  --color-gold: #facc15;
+  --color-room: #070708;
+  --color-paper: #f1ece4;
+  --color-lamp: #ffbf86;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-slow: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
   html {
-    color-scheme: light;
-    scroll-padding-top: 88px;
+    color-scheme: dark;
+    scroll-padding-top: 72px;
+    background: var(--color-room);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -25,8 +24,8 @@
   }
 
   body {
-    background: #fff;
-    color: var(--color-neutral-900);
+    background: var(--color-room);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -37,8 +36,10 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    line-height: 1.15;
+    font-weight: 500;
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
@@ -46,207 +47,127 @@
     cursor: pointer;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--color-lamp);
+    outline-offset: 4px;
+  }
+
   ::selection {
-    background: rgb(250 204 21 / 0.35);
+    background: rgb(255 191 134 / 0.3);
   }
 }
 
 @utility pressable {
   transition:
     transform 160ms var(--ease-out-strong),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 
   &:active {
     transform: scale(0.97);
   }
 }
 
-/* The coin sits in the headline as the "o" of money and travels to the rail.
-   X and Y live on separate elements so a drop can fall with gravity while it
-   drifts sideways. */
-.coin-x,
-.coin-y {
+@utility btn {
+  @apply pressable inline-flex items-center justify-center rounded-[10px] px-6 py-3.5 text-[15px] font-semibold;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 191 134 / 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms ease;
+
+  &:hover {
+    text-decoration-color: var(--color-lamp);
+  }
+}
+
+/* A screen standing on a polished floor in an unlit room. The only light is its own. */
+.stage {
+  perspective: 1800px;
+  perspective-origin: 50% 42%;
+}
+
+.screen {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.screen-glow {
   position: absolute;
-  top: 0;
+  inset: -34% -28%;
+  background-size: 100% 100%;
+  filter: blur(60px) saturate(1.5);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent);
+}
+
+.screen-reflection {
+  position: absolute;
+  top: calc(100% + 10px);
   left: 0;
-  pointer-events: none;
+  width: 100%;
+  transform: scaleY(-1);
+  filter: blur(5px);
+  opacity: 0.34;
+  mask-image: linear-gradient(to top, #000, transparent 46%);
 }
 
-.coin-x {
-  z-index: 2;
-  transition: transform 700ms var(--ease-in-out-strong);
+/* Projects that haven't shipped: screens standing in the same room, not switched on yet. */
+.dark-row {
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
 }
 
-.coin-y {
-  transition: transform 700ms var(--ease-in-out-strong);
+.dark-screen {
+  --on: 0;
+  position: relative;
+  transition: transform 500ms var(--ease-slow);
 }
 
-.coin-y[data-drop='true'] {
-  transition: transform 1000ms
-    linear(
-      0, 0.008 7.4%, 0.033 14.8%, 0.13 29.7%, 0.292 44.5%, 0.522 59.3%, 0.816 74.2%,
-      1 82%, 0.962 86.5%, 0.95 90%, 0.962 93.5%, 1
-    );
+.dark-screen:is(:hover, :focus-within) {
+  --on: 1;
 }
 
-.coin {
-  position: absolute;
-  top: -48px;
-  left: -48px;
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #0a0a0a;
-  color: var(--color-gold);
-  font: 600 58px/1 var(--font-sans);
+.dark-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(118deg, transparent 32%, rgb(241 236 228 / 0.055) 32.2%, rgb(241 236 228 / 0.015) 52%, transparent 52.2%), #0d0d0f;
+  box-shadow: inset 0 0 0 1px rgb(241 236 228 / 0.13);
 }
 
-.coin::before,
-.coin::after {
+.dark-glass::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 400ms ease;
+  background: radial-gradient(120% 90% at 50% 105%, rgb(255 191 134 / 0.34), rgb(255 191 134 / 0.05) 62%, transparent);
+  opacity: var(--on);
+  transition: opacity 450ms ease;
 }
 
-.coin::before {
-  background:
-    radial-gradient(circle at 62% 34%, #b4bac4 0 11%, transparent 12%),
-    radial-gradient(circle at 34% 60%, #bac0ca 0 15%, transparent 16%),
-    radial-gradient(circle at 68% 72%, #b4bac4 0 8%, transparent 9%),
-    radial-gradient(circle at 35% 30%, #fff, #d9dde4 70%, #c4cad3);
-}
-
-.coin::after {
-  background: var(--color-gold);
-  border: 5px dashed #0a0a0a;
-}
-
-.coin[data-state='held']::before,
-.coin[data-state='lost']::after,
-.coin[data-state='ignored']::after {
-  opacity: 1;
-}
-
-.coin-slot {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-inline: 0.035em;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 0 rgb(10 10 10 / 0.35);
-  transition: box-shadow 300ms ease;
-}
-
-.coin-slot[data-empty='true'] {
-  box-shadow: inset 0 0 0 2px rgb(10 10 10 / 0.35);
-}
-
-.rail {
-  position: relative;
-  display: grid;
-  grid-template-rows: repeat(5, 52px);
-}
-
-.rail-line {
+.dark-glass + .dark-glass {
   position: absolute;
-  top: 26px;
-  bottom: 26px;
-  left: 21px;
-  width: 2px;
-  background: rgb(10 10 10 / 0.25);
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleY(-1);
+  filter: blur(4px);
+  opacity: calc(0.3 + var(--on) * 0.45);
+  transition: opacity 450ms ease;
+  mask-image: linear-gradient(to top, #000, transparent 34%);
 }
 
-.rail-fill {
-  position: absolute;
-  inset: 0;
-  background: #0a0a0a;
-  transform: scaleY(var(--done));
-  transform-origin: top;
-  transition: transform 700ms var(--ease-in-out-strong);
-}
-
-.rail-stop {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.rail-dot {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  flex: none;
-}
-
-@media (min-width: 768px) {
-  .rail {
-    grid-template-rows: none;
-    grid-template-columns: repeat(5, 1fr);
+@media (min-width: 1024px) {
+  .dark-screen {
+    transform: translateZ(var(--z)) rotateY(var(--turn));
   }
 
-  .rail-line {
-    top: 21px;
-    bottom: auto;
-    left: 10%;
-    right: 10%;
-    width: auto;
-    height: 2px;
-  }
-
-  .rail-fill {
-    transform: scaleX(var(--done));
-    transform-origin: left;
-  }
-
-  .rail-stop {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
-}
-
-/* 377 blocks, each worth two million row reads: 13 x 29 on phones, 29 x 13 above. */
-.blocks {
-  display: grid;
-  grid-template-columns: repeat(13, 1fr);
-  grid-template-rows: repeat(29, 1fr);
-  gap: 2px;
-}
-
-.blocks span {
-  background: var(--color-gold);
-  transition:
-    opacity 450ms ease var(--wait),
-    transform 450ms var(--ease-in-out-strong) var(--wait);
-}
-
-.blocks[data-fixed='true'] span:not([data-survivor]) {
-  opacity: 0;
-  transform: scale(0.3) rotate(20deg);
-}
-
-@media (min-width: 768px) {
-  .blocks {
-    grid-template-columns: repeat(29, 1fr);
-    grid-template-rows: repeat(13, 1fr);
-    gap: 3px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .coin-x,
-  .coin-y,
-  .coin-y[data-drop='true'],
-  .rail-fill,
-  .blocks span {
-    transition-duration: 1ms;
-    transition-delay: 0ms;
+  .dark-screen:is(:hover, :focus-within) {
+    transform: translateZ(calc(var(--z) + 50px)) rotateY(calc(var(--turn) * 0.5));
   }
 }
