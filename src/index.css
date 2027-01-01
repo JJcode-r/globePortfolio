@@ -1,70 +1,252 @@
 @import "tailwindcss";
 
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-night: #0d1b2a;
+  --color-gold: #facc15;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 88px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-neutral-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgb(250 204 21 / 0.35);
+  }
 }
 
-body {
-  margin: 0;
+@utility pressable {
+  transition:
+    transform 160ms var(--ease-out-strong),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Payment path: one rail, vertical on phones and horizontal from md up.
+   Runners are as long as the rail, so a percentage translate moves the coin
+   along it without measuring anything. */
+.path {
+  position: relative;
+  height: 272px;
+}
+
+.path-rail {
+  position: absolute;
+  inset: 0 auto 0 21px;
+  width: 2px;
+  background: var(--color-neutral-200);
+}
+
+.path-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform-origin: top;
+  transform: scaleY(calc(var(--at) * 0.25));
+  transition: transform 700ms var(--ease-in-out-strong);
+}
+
+.path-runner {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 44px;
+  transform: translateY(calc(var(--at) * 25%));
+  transition:
+    transform 700ms var(--ease-in-out-strong),
+    opacity 300ms ease;
+  pointer-events: none;
+}
+
+.path-stop {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) * 25%);
   display: flex;
+  align-items: center;
+  gap: 18px;
+  transform: translateY(-50%);
+}
+
+.path-dot {
+  display: grid;
   place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  width: 44px;
+  flex: none;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.coin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #facc15 62%, #eab308);
+  box-shadow: 0 0 0 6px rgb(250 204 21 / 0.18), 0 8px 24px -6px rgb(202 138 4 / 0.6);
+  transition: box-shadow 400ms ease;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.coin::before,
+.coin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 500ms ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.coin::before {
+  background:
+    radial-gradient(circle at 62% 36%, #b6bcc6 0 10%, transparent 11%),
+    radial-gradient(circle at 36% 60%, #bcc2cb 0 14%, transparent 15%),
+    radial-gradient(circle at 66% 70%, #b6bcc6 0 7%, transparent 8%),
+    radial-gradient(circle at 35% 30%, #fff, #d5dae1 70%, #bfc5ce);
+}
+
+.coin::after {
+  background: #fff;
+  border: 2px dashed #dc2626;
+}
+
+.coin[data-state='held'] {
+  box-shadow: 0 0 0 6px rgb(148 163 184 / 0.2), 0 8px 24px -6px rgb(71 85 105 / 0.5);
+}
+
+.coin[data-state='held']::before,
+.coin[data-state='lost']::after,
+.coin[data-state='ignored']::after {
+  opacity: 1;
+}
+
+.coin[data-state='ignored']::after {
+  border-color: var(--color-neutral-400);
+}
+
+.coin[data-state='ignored'] {
+  box-shadow: none;
+}
+
+.coin[data-state='lost'] {
+  box-shadow: 0 0 0 6px rgb(220 38 38 / 0.1);
+}
+
+@media (min-width: 768px) {
+  .path {
+    height: 96px;
+    margin-inline: 52px;
   }
-  a:hover {
-    color: #747bff;
+
+  .path-rail {
+    inset: 21px 0 auto;
+    width: auto;
+    height: 2px;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .path-rail-fill {
+    transform-origin: left;
+    transform: scaleX(calc(var(--at) * 0.25));
   }
-} */
+
+  .path-runner {
+    inset: 0 0 auto;
+    width: auto;
+    height: 44px;
+    transform: translateX(calc(var(--at) * 25%));
+  }
+
+  .path-stop {
+    left: calc(var(--i) * 25%);
+    top: 0;
+    flex-direction: column;
+    gap: 14px;
+    width: 120px;
+    margin-left: -60px;
+    transform: none;
+    text-align: center;
+  }
+
+  .path-dot {
+    height: 44px;
+  }
+
+  .coin {
+    margin: 0 0 0 -22px;
+  }
+}
+
+/* Each square is two million row reads. 29 x 13 is exactly 377. */
+.reads {
+  display: grid;
+  grid-template-columns: repeat(29, 1fr);
+  gap: 3px;
+}
+
+.reads span {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--color-gold);
+  transition:
+    opacity 500ms ease var(--wait),
+    transform 500ms var(--ease-out-strong) var(--wait);
+}
+
+.reads[data-fixed='true'] span:not([data-survivor]) {
+  opacity: 0.09;
+  transform: scale(0.72);
+}
+
+@media (min-width: 640px) {
+  .reads {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-runner,
+  .path-rail-fill,
+  .reads span {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+}

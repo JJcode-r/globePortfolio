@@ -1,85 +1,42 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import ThemeToggle from '../components/ThemeToggle';
-import Hero from '../components/Hero';
-import About from '../components/about';
-import Services from '../components/Services';
-import TechnicalFluency from '../components/TechnicalFluency';
-import WorkExperience from '../components/experience';
-import Testimonials from '../components/Testimonials';
-import WorkflowLoader from '../components/workFlow';
-import DiscoverySection from '../components/CTAform';
-import Footer from '../components/Footer';
+import About from '../components/home/About';
+import Capabilities from '../components/home/Capabilities';
+import Code from '../components/home/Code';
+import Contact, { type Audience } from '../components/home/Contact';
+import Hero from '../components/home/Hero';
+import Incident from '../components/home/Incident';
+import SiteFooter from '../components/home/SiteFooter';
+import SiteHeader from '../components/home/SiteHeader';
+import Work from '../components/home/Work';
 
-const HomePage: React.FC = () => {
-  const sunRef = useRef<HTMLDivElement>(null);
-  const moonRef = useRef<HTMLDivElement>(null);
-  const nightSkyRef = useRef<HTMLDivElement>(null);
-  const heroTitleRef = useRef<HTMLHeadingElement>(null);
-  const heroSubtitleRef = useRef<HTMLParagraphElement>(null);
-  const { hash } = useLocation();
-
-  const [sections, setSections] = useState<HTMLElement[]>([]);
+const HomePage = () => {
+  const { hash, state } = useLocation();
+  const [audience, setAudience] = useState<Audience>(state?.audience ?? 'employer');
 
   useEffect(() => {
-    const allSections = Array.from(
-      document.querySelectorAll('section, footer')
-    ) as HTMLElement[];
-    setSections(allSections);
-  }, []);
-
-  useEffect(() => {
-    const setVh = () => {
-      const h = window.visualViewport?.height ?? window.innerHeight;
-      document.documentElement.style.setProperty('--vh-full', `${h}px`);
-    };
-    setVh();
-    window.addEventListener('resize', setVh);
-    window.visualViewport?.addEventListener('resize', setVh);
-    return () => {
-      window.removeEventListener('resize', setVh);
-      window.visualViewport?.removeEventListener('resize', setVh);
-    };
-  }, []);
-
-  // Arriving from another route with a hash (e.g. /#discovery from the
-  // projects page) should land on that section, and open the form if asked.
-  useEffect(() => {
-    const id = hash.replace('#', '');
-    if (!id) return;
-    const t = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (id === 'discovery') {
-        window.dispatchEvent(new Event('openDiscoveryForm'));
-      }
-    }, 300);
-    return () => window.clearTimeout(t);
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }, [hash]);
+
+  const contact = (next: Audience) => {
+    setAudience(next);
+    document.getElementById('contact')?.scrollIntoView();
+  };
 
   return (
     <>
-      <Navbar />
-      <ThemeToggle
-        sunRef={sunRef}
-        moonRef={moonRef}
-        nightSkyRef={nightSkyRef}
-        heroTitleRef={heroTitleRef}
-        heroSubtitleRef={heroSubtitleRef}
-        sections={sections}
-      />
+      <SiteHeader onHire={() => contact('employer')} />
       <main>
-        <Hero titleRef={heroTitleRef} subtitleRef={heroSubtitleRef} />
-        <WorkExperience />
-        <TechnicalFluency />
+        <Hero onHire={() => contact('employer')} onProject={() => contact('freelance')} />
+        <Incident />
+        <Work />
+        <Code />
+        <Capabilities />
         <About />
-        <Services />
-        <Testimonials />
-        <WorkflowLoader />
-        <DiscoverySection />
+        <Contact audience={audience} onAudienceChange={setAudience} />
       </main>
-
-      <Footer />
+      <SiteFooter />
     </>
   );
 };

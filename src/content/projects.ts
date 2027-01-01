@@ -1,5 +1,5 @@
 // Single source of truth for project copy.
-// The homepage reads the short fields (name, kind, summary, metrics, media).
+// The homepage reads the short fields (name, summary, outcome, quote, media).
 // The projects page reads the long fields (blurb, blocks) for the deep dive.
 
 export type ProjectStatus = 'live' | 'development' | 'prelaunch';
@@ -25,6 +25,9 @@ export type ProjectEntry = {
   statusLabel?: string;
   /** One line. Used on cards and in the mockup frames. */
   summary: string;
+  /** What the work achieved. Shown beside live projects on the homepage. */
+  outcome?: string;
+  quote?: { text: string; by: string };
   /** Opening paragraph on the projects page. */
   blurb: string;
   stack: string[];
@@ -62,12 +65,12 @@ export const PROJECTS: ProjectEntry[] = [
       'Paystack',
       'Flutterwave',
     ],
+    outcome:
+      'The wallet, settlement and supplier engineering behind a live marketplace. Every order that spends wallet balance ends in exactly one settled state, so a retry, a double click or a repeated webhook can never pay out twice.',
     live: 'https://www.gobigmarketplace.com/',
     media: {
       desktopPoster: '/work/gobig-desktop.webp',
       mobilePoster: '/work/gobig-mobile.webp',
-      desktopVideo: `${R2}/SignIntoYourAccount-Desktop2.mp4`,
-      mobileVideo: `${R2}/verify-gee-mobile2.mp4`,
     },
     blocks: [
       {
@@ -207,6 +210,12 @@ export const PROJECTS: ProjectEntry[] = [
     blurb:
       'A high-converting single-page wellness site for Tamika Waller at thrivewitht.com.au. Static HTML, GSAP animations, Formspree, Calendly integration, Vercel deployment, a .com.au domain and Google Search Console configured from day one.',
     stack: ['Static HTML', 'GSAP', 'Formspree', 'Calendly', 'Vercel'],
+    outcome:
+      'A single page site for an Australian wellness business, with booking, forms and search set up from day one. Delivered with no revision cycles.',
+    quote: {
+      text: 'Globe created a stunning, functional site for my wellness and sales business. I couldn’t be happier with the results and how well it converts!',
+      by: 'Thrive by T, client',
+    },
     live: 'https://www.thrivewitht.com.au/',
     media: {
       desktopPoster: '/work/thrivewitht-desktop.webp',

@@ -256,7 +256,8 @@ const ProjectsPage: React.FC = () => {
             Back to portfolio
           </Link>
           <Link
-            to="/#discovery"
+            to="/#contact"
+            state={{ audience: 'freelance' }}
             className="rounded-full bg-yellow-400 px-5 py-2 text-[13px] font-semibold text-neutral-950 transition-colors hover:bg-yellow-300"
           >
             Start a project
@@ -371,7 +372,8 @@ const ProjectsPage: React.FC = () => {
               </h2>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  to="/#discovery"
+                  to="/#contact"
+            state={{ audience: 'freelance' }}
                   className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-3.5 text-[15px] font-semibold text-neutral-950 shadow-[0_8px_30px_-10px_rgba(250,204,21,0.45)] transition-colors hover:bg-yellow-300"
                 >
                   Start a project
