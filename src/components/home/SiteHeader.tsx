@@ -8,7 +8,7 @@ const LINKS = [
   { label: 'About', href: '#about' },
 ];
 
-const linkClass = 'text-[15px] text-paper/80 transition-colors hover:text-paper';
+const linkClass = 'text-[15px] transition-opacity hover:opacity-70';
 const menuClass = 'block py-3 text-[1.75rem] font-medium tracking-[-0.03em]';
 
 const SiteHeader = ({ onHire }: { onHire: () => void }) => {
@@ -16,14 +16,12 @@ const SiteHeader = ({ onHire }: { onHire: () => void }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 ${
-        open ? 'bg-room' : ''
-      }`}
+      className={`fixed inset-x-0 top-0 z-40 ${open ? 'bg-room/95 text-paper backdrop-blur-lg' : 'text-[var(--ink)]'}`}
     >
       {!open && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-room from-55% to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[var(--bar)] from-55% to-transparent"
         />
       )}
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-10">
@@ -49,7 +47,9 @@ const SiteHeader = ({ onHire }: { onHire: () => void }) => {
               setOpen(false);
               onHire();
             }}
-            className="pressable rounded-[9px] bg-paper px-4 py-2 text-[14px] font-semibold text-room hover:bg-white"
+            className={`pressable rounded-[9px] px-4 py-2 text-[14px] font-semibold hover:opacity-85 ${
+              open ? 'bg-paper text-room' : 'bg-[var(--ink)] text-[var(--ink-flip)]'
+            }`}
           >
             Hire me
           </button>

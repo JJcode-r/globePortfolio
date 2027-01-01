@@ -1,7 +1,3 @@
-export const VERTEX = `#version 300 es
-in vec2 a;
-void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
-
 /**
  * Relights the portrait. `uFigure` carries the photo with its background cut out
  * and `uRelief` carries the direction each pixel faces. Distances are measured in

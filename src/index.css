@@ -3,7 +3,7 @@
 @theme {
   --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-room: #070708;
+  --color-room: #0a111f;
   --color-paper: #f1ece4;
   --color-lamp: #ffbf86;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -12,6 +12,9 @@
 
 @layer base {
   html {
+    --ink: #0b111c;
+    --ink-flip: #f1ece4;
+    --bar: transparent;
     color-scheme: dark;
     scroll-padding-top: 72px;
     background: var(--color-room);
@@ -136,7 +139,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  background: linear-gradient(118deg, transparent 32%, rgb(241 236 228 / 0.055) 32.2%, rgb(241 236 228 / 0.015) 52%, transparent 52.2%), #0d0d0f;
+  background: linear-gradient(118deg, transparent 32%, rgb(241 236 228 / 0.055) 32.2%, rgb(241 236 228 / 0.015) 52%, transparent 52.2%), #0c1322;
   box-shadow: inset 0 0 0 1px rgb(241 236 228 / 0.13);
 }
 

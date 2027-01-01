@@ -3,8 +3,9 @@ import { useLocation } from 'react-router-dom';
 import About from '../components/home/About';
 import Code from '../components/home/Code';
 import Contact, { type Audience } from '../components/home/Contact';
-import Hero from '../components/home/Hero';
+import Opening from '../components/home/Opening';
 import SiteFooter from '../components/home/SiteFooter';
+import Sky from '../components/home/Sky';
 import SiteHeader from '../components/home/SiteHeader';
 import Work from '../components/home/Work';
 
@@ -23,17 +24,18 @@ const HomePage = () => {
   };
 
   return (
-    <>
+    <div className="relative isolate">
+      <Sky />
       <SiteHeader onHire={() => contact('employer')} />
       <main>
-        <Hero onHire={() => contact('employer')} onProject={() => contact('freelance')} />
+        <Opening onHire={() => contact('employer')} onProject={() => contact('freelance')} />
         <Work />
         <Code />
         <About />
         <Contact audience={audience} onAudienceChange={setAudience} />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 };
 

@@ -1,7 +1,8 @@
 import { ABOUT, SERVICES } from '../../content/site';
-import StudioPortrait, { type Framing, type Light } from './StudioPortrait';
+import type { Framing } from './figure';
+import StudioPortrait, { type Light } from './StudioPortrait';
 
-const WINDOW_LIGHT: Light = { key: [0.86, 0.9, 1], rim: [1, 0.6, 0.32] };
+const MOONLIGHT: Light = { key: [0.62, 0.78, 1], rim: [0.5, 0.62, 1] };
 
 const framing: Framing = (width, height) => ({
   x: width * 0.5,
@@ -14,9 +15,9 @@ const About = () => (
     <div className="relative">
       <StudioPortrait
         framing={framing}
-        light={WINDOW_LIGHT}
+        light={MOONLIGHT}
         side={-1}
-        className="relative aspect-[4/5] [mask-image:linear-gradient(to_top,transparent,#000_28%)] lg:sticky lg:top-0 lg:aspect-auto lg:h-svh lg:[mask-image:linear-gradient(to_left,transparent,#000_26%)]"
+        className="relative aspect-[4/5] mix-blend-lighten [mask-image:linear-gradient(to_top,transparent,#000_28%)] lg:sticky lg:top-0 lg:aspect-auto lg:h-svh lg:[mask-image:linear-gradient(to_left,transparent,#000_26%)]"
       />
     </div>
 

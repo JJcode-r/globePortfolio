@@ -119,7 +119,7 @@ const Contact = ({
   };
 
   return (
-    <section id="contact" className="relative bg-[radial-gradient(70%_60%_at_72%_0%,rgb(255_191_134/0.17),transparent)]">
+    <section id="contact" className="relative">
       <div className="mx-auto grid max-w-[1440px] gap-x-20 gap-y-12 px-5 py-24 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:py-36">
         <div className="flex flex-col">
           <h2 className="max-w-[12ch] text-[clamp(2.4rem,4.6vw,4.5rem)] leading-[1.02]">

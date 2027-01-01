@@ -1,34 +1,34 @@
-import { useReducedMotion, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { FRAGMENT, VERTEX } from './studioShader';
+import {
+  addTexture,
+  clamp,
+  compile,
+  FIGURE,
+  frameFor,
+  HEAD,
+  loadImage,
+  RELIEF,
+  type Colour,
+  type Framing,
+} from './figure';
+import { FRAGMENT } from './studioShader';
 
-const FIGURE = '/portrait/figure.webp';
-const RELIEF = '/portrait/relief.webp';
-const PHOTO_RATIO = 580 / 1404;
 const MAX_PIXEL_RATIO = 1.5;
 // Below about 25 frames a second the canvas drops resolution, down to MIN_QUALITY.
 const SLOW_FRAME_MS = 40;
 const SLOW_FRAME_LIMIT = 20;
 const MIN_QUALITY = 0.65;
 
-type Colour = [number, number, number];
 export type Light = { key: Colour; rim: Colour };
-
-/** Where the figure stands: the centre of the head, and the full height of the photo, in pixels. */
-export type Framing = (width: number, height: number) => { x: number; y: number; height: number };
 
 type Props = {
   framing: Framing;
   light: Light;
-  /** The light this one turns into as `progress` runs from 0 to 1. */
-  becomes?: Light;
-  progress?: MotionValue<number>;
   /** Which side the lamp rests on. 1 is right. */
   side: 1 | -1;
   className?: string;
 };
-
-const HEAD = { x: 0.35, y: 0.12 };
 
 // The lamp hangs from a boom that swings in an arc over the head, in radians from overhead.
 const REST_SWING = 0.95;
@@ -39,62 +39,9 @@ const onBoom = (swing: number, drop: number) => ({
   y: -Math.cos(swing) * 0.34 + drop,
 });
 
-const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
-
-const frameFor = (framing: Framing, width: number, height: number) => {
-  const spot = framing(width, height);
-  const photoWidth = spot.height * PHOTO_RATIO;
-  return [
-    spot.x - photoWidth * HEAD.x,
-    spot.y - spot.height * HEAD.y,
-    photoWidth,
-    spot.height,
-  ] as const;
-};
-
-const loadImage = async (src: string) => {
-  const image = new Image();
-  image.src = src;
-  await image.decode();
-  return image;
-};
-
-const compile = (gl: WebGL2RenderingContext) => {
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) ?? 'Portrait lighting failed to compile');
-  }
-  return program;
-};
-
-const addTexture = (gl: WebGL2RenderingContext, unit: number, image: HTMLImageElement) => {
-  gl.activeTexture(gl.TEXTURE0 + unit);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-};
-
-const mix = (a: Colour, b: Colour, t: number) =>
-  a.map((channel, i) => channel + (b[i] - channel) * t) as Colour;
-
 const StudioPortrait = ({
   framing,
   light,
-  becomes = light,
-  progress,
   side,
   className = '',
 }: Props) => {
@@ -117,7 +64,7 @@ const StudioPortrait = ({
       const [figure, relief] = await Promise.all([loadImage(FIGURE), loadImage(RELIEF)]);
       if (stopped) return;
 
-      const program = compile(gl);
+      const program = compile(gl, FRAGMENT);
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -175,13 +122,12 @@ const StudioPortrait = ({
           (frame[0] + frame[2] * HEAD.x) / frame[3],
           (frame[1] + frame[3] * HEAD.y) / frame[3],
         ];
-        const t = progress?.get() ?? 0;
         gl.uniform2f(uniform.size, canvas.width, canvas.height);
         gl.uniform4f(uniform.frame, ...frame);
         gl.uniform3f(uniform.lamp, head[0] + lamp.x, head[1] + lamp.y, 0.36);
         gl.uniform1f(uniform.rimSide, clamp(-lamp.x / 0.2, 1));
-        gl.uniform3f(uniform.key, ...mix(light.key, becomes.key, t));
-        gl.uniform3f(uniform.rim, ...mix(light.rim, becomes.rim, t));
+        gl.uniform3f(uniform.key, ...light.key);
+        gl.uniform3f(uniform.rim, ...light.rim);
         gl.uniform1f(uniform.power, reduceMotion ? 1 : Math.min(seconds / 3, 1));
         gl.uniform1f(uniform.time, reduceMotion ? 0 : seconds);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -239,7 +185,7 @@ const StudioPortrait = ({
       stopped = true;
       cleanup();
     };
-  }, [framing, light, becomes, progress, side, reduceMotion]);
+  }, [framing, light, side, reduceMotion]);
 
   return (
     <div className={`overflow-hidden ${className}`}>
