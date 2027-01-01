@@ -36,7 +36,7 @@ const STARS = Array.from({ length: 90 }, (_, i) => {
 
 /** The bright ones. Each twinkles at its own pace. */
 const BRIGHT = Array.from({ length: 48 }, (_, i) => {
-  const spread = (step: number) => ((i + 7) * step) % 1;
+  const spread = (step: number) => ((i + 101) * step) % 1;
   return {
     left: `${spread(0.754877) * 100}%`,
     top: `${spread(0.56984) * 100}%`,

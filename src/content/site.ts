@@ -29,6 +29,27 @@ export const SERVICES = [
   { title: 'Websites', line: 'Fast pages that lead visitors to one clear action.' },
 ];
 
+/** Client quotes carried over from the first version of this site, with spelling tidied. */
+export const TESTIMONIALS = [
+  {
+    quote:
+      'We had very few leads from our previous website until Globe created our recent website and now we are making sales like never before.',
+    name: 'Jireh Priime',
+    role: 'Artist',
+  },
+  {
+    quote: 'Wow. This is an amazing job you did with the Wise Guys website.',
+    name: 'Aloha Shawn',
+    role: 'Founder, AperunnerBTC Ecosystem',
+  },
+  {
+    quote:
+      'A true craftsman. Love the detail and the time spent into crafting my portfolio into something memorable.',
+    name: 'Barr. Temedie Peter-Grate',
+    role: 'Legal practitioner',
+  },
+];
+
 export const CONTACT_EMAIL = 'globetechwrld@gmail.com';
 
 export const SOCIALS = [

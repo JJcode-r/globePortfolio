@@ -4,6 +4,7 @@ import About from '../components/home/About';
 import Code from '../components/home/Code';
 import Contact, { type Audience } from '../components/home/Contact';
 import Hero from '../components/home/Hero';
+import Praise from '../components/home/Praise';
 import SiteFooter from '../components/home/SiteFooter';
 import Sky from '../components/home/Sky';
 import SiteHeader from '../components/home/SiteHeader';
@@ -32,6 +33,7 @@ const HomePage = () => {
         <About />
         <Work />
         <Code />
+        <Praise />
         <Contact audience={audience} onAudienceChange={setAudience} />
       </main>
       <SiteFooter />
