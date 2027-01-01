@@ -11,7 +11,6 @@ import Testimonials from '../components/Testimonials';
 import WorkflowLoader from '../components/workFlow';
 import DiscoverySection from '../components/CTAform';
 import Footer from '../components/Footer';
-import ExitIntentModal from '../components/ExitIntentModal';
 
 const HomePage: React.FC = () => {
   const sunRef = useRef<HTMLDivElement>(null);
@@ -81,8 +80,6 @@ const HomePage: React.FC = () => {
       </main>
 
       <Footer />
-
-      <ExitIntentModal />
     </>
   );
 };

@@ -123,7 +123,6 @@ export default function CTAform() {
 
       setSubmitting(false);
       setSuccess(true);
-      window.dispatchEvent(new Event("discoveryFormSuccess"));
     } catch (err) {
       window.clearInterval(timer);
       console.error(err);

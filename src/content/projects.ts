@@ -21,6 +21,8 @@ export type ProjectEntry = {
   name: string;
   kind: string;
   status: ProjectStatus;
+  /** Replaces the default status wording when there is something more specific to say. */
+  statusLabel?: string;
   /** One line. Used on cards and in the mockup frames. */
   summary: string;
   /** Opening paragraph on the projects page. */
@@ -60,10 +62,10 @@ export const PROJECTS: ProjectEntry[] = [
       'Paystack',
       'Flutterwave',
     ],
-    live: 'https://www.gobigmarketplace.com/p/',
+    live: 'https://www.gobigmarketplace.com/',
     media: {
-      desktopPoster: `${R2}/thumbnail.png`,
-      mobilePoster: `${R2}/verify-gee-mobile-photo.webp`,
+      desktopPoster: '/work/gobig-desktop.webp',
+      mobilePoster: '/work/gobig-mobile.webp',
       desktopVideo: `${R2}/SignIntoYourAccount-Desktop2.mp4`,
       mobileVideo: `${R2}/verify-gee-mobile2.mp4`,
     },
@@ -115,7 +117,7 @@ export const PROJECTS: ProjectEntry[] = [
     summary:
       'Payment rescue for Paystack webhooks: catching silent failures before they become support tickets.',
     blurb:
-      'African indie developers and small SaaS teams lose money to webhook failures they never see. Hookdeck and Convoy solve this for Stripe. Nobody solved it for Paystack. Payconstant is the monitoring layer that catches those failures first.',
+      'African indie developers and small SaaS teams lose money to webhook failures they never see. Webhook gateways like Hookdeck and Convoy are general purpose. Payconstant is built specifically for Paystack, to catch those failures first.',
     stack: [
       'Turborepo',
       'Hono',
@@ -168,6 +170,7 @@ export const PROJECTS: ProjectEntry[] = [
     name: 'Venstore',
     kind: 'Social commerce infrastructure for Nigerian vendors',
     status: 'prelaunch',
+    statusLabel: 'Testing opens mid January 2027',
     summary:
       'Hosted storefronts for Nigerian social sellers, operated entirely through a Telegram bot.',
     blurb:
@@ -206,7 +209,7 @@ export const PROJECTS: ProjectEntry[] = [
     stack: ['Static HTML', 'GSAP', 'Formspree', 'Calendly', 'Vercel'],
     live: 'https://www.thrivewitht.com.au/',
     media: {
-      desktopPoster: `${R2}/thrivewitht-desktop-image.png`,
+      desktopPoster: '/work/thrivewitht-desktop.webp',
       mobilePoster: `${R2}/thrivewith-t-photo.webp`,
       desktopVideo: `${R2}/ThrivewithT-Desktop2.mp4`,
       mobileVideo: `${R2}/Thrivewitht-mobile2.mp4`,
@@ -234,7 +237,7 @@ export const ADDITIONAL_WORK: {
   {
     name: 'NCDMB',
     detail:
-      "Government web portal for Nigeria's Niger Delta Development Commission.",
+      'Government web portal for the Nigerian Content Development and Monitoring Board.',
   },
   {
     name: 'Best Western Plus Yenagoa',

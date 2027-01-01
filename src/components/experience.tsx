@@ -77,7 +77,7 @@ const MediaDisplay: React.FC<{
             key={`poster-${mediaKey}-${project.id}`}
             src={poster}
             alt={`${project.title} preview`}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -281,8 +281,8 @@ const MobileProjectCard: React.FC<{
       <span className="text-[0.65rem] font-bold tracking-[0.16em] text-neutral-400 tabular-nums">
         {String(index + 1).padStart(2, '0')}
       </span>
-      <div className="h-px flex-1 bg-white/10" />
-      <span className="text-sm font-semibold text-white">{project.title}</span>
+      <div className="h-px flex-1 bg-neutral-900/10" />
+      <span className="text-sm font-semibold text-neutral-900">{project.title}</span>
     </div>
 
     {/* Mobile mockup */}

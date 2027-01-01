@@ -72,7 +72,7 @@ export const TECHNICAL_FLUENCY: Fluency[] = [
   },
   {
     area: 'AI-Native Development',
-    body: 'Claude API in production SaaS, pgvector embeddings, building features where AI is infrastructure rather than a feature flag.',
+    body: 'Claude API in a SaaS product I am building, pgvector embeddings, building features where AI is infrastructure rather than a feature flag.',
   },
 ];
 
