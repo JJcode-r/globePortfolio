@@ -6,9 +6,10 @@ const FIGURE = '/portrait/figure.webp';
 const RELIEF = '/portrait/relief.webp';
 const PHOTO_RATIO = 580 / 1404;
 const MAX_PIXEL_RATIO = 1.5;
-// Below about 25 frames a second the canvas drops resolution, never under half.
+// Below about 25 frames a second the canvas drops resolution, down to MIN_QUALITY.
 const SLOW_FRAME_MS = 40;
 const SLOW_FRAME_LIMIT = 20;
+const MIN_QUALITY = 0.65;
 
 type Colour = [number, number, number];
 export type Light = { key: Colour; rim: Colour };
@@ -28,6 +29,17 @@ type Props = {
 };
 
 const HEAD = { x: 0.35, y: 0.12 };
+
+// The lamp hangs from a boom that swings in an arc over the head, in radians from overhead.
+const REST_SWING = 0.95;
+const MAX_SWING = 1.15;
+
+const onBoom = (swing: number, drop: number) => ({
+  x: Math.sin(swing) * 0.42,
+  y: -Math.cos(swing) * 0.34 + drop,
+});
+
+const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
 
 const frameFor = (framing: Framing, width: number, height: number) => {
   const spot = framing(width, height);
@@ -122,18 +134,17 @@ const StudioPortrait = ({
         lamp: at('uLamp'),
         key: at('uKey'),
         rim: at('uRim'),
+        rimSide: at('uRimSide'),
         power: at('uPower'),
         time: at('uTime'),
       };
       gl.uniform1i(at('uFigure'), 0);
       gl.uniform1i(at('uRelief'), 1);
-      gl.uniform1f(at('uRimSide'), -side);
 
       let quality = 1;
       let slowFrames = 0;
-      const rest = { x: side * 0.34, y: -0.2 };
-      const lamp = { ...rest };
-      const target = { ...rest };
+      const lamp = onBoom(side * REST_SWING, 0);
+      let target = { ...lamp };
       let handled = false;
       let first = 0;
       let last = 0;
@@ -153,8 +164,7 @@ const StudioPortrait = ({
         last = now;
 
         if (!handled && !reduceMotion) {
-          target.x = rest.x + Math.sin(seconds * 0.28) * 0.09;
-          target.y = rest.y + Math.sin(seconds * 0.19) * 0.03;
+          target = onBoom(side * REST_SWING + Math.sin(seconds * 0.28) * 0.2, 0);
         }
         const follow = 1 - Math.exp(-step * 2.2);
         lamp.x += (target.x - lamp.x) * follow;
@@ -169,6 +179,7 @@ const StudioPortrait = ({
         gl.uniform2f(uniform.size, canvas.width, canvas.height);
         gl.uniform4f(uniform.frame, ...frame);
         gl.uniform3f(uniform.lamp, head[0] + lamp.x, head[1] + lamp.y, 0.36);
+        gl.uniform1f(uniform.rimSide, clamp(-lamp.x / 0.2, 1));
         gl.uniform3f(uniform.key, ...mix(light.key, becomes.key, t));
         gl.uniform3f(uniform.rim, ...mix(light.rim, becomes.rim, t));
         gl.uniform1f(uniform.power, reduceMotion ? 1 : Math.min(seconds / 3, 1));
@@ -178,8 +189,8 @@ const StudioPortrait = ({
 
       const loop = (now: number) => {
         slowFrames = now - last > SLOW_FRAME_MS ? slowFrames + 1 : 0;
-        if (slowFrames > SLOW_FRAME_LIMIT && quality > 0.5) {
-          quality = Math.max(quality * 0.75, 0.5);
+        if (slowFrames > SLOW_FRAME_LIMIT && quality > MIN_QUALITY) {
+          quality = Math.max(quality * 0.8, MIN_QUALITY);
           slowFrames = 0;
           resize();
         }
@@ -194,8 +205,7 @@ const StudioPortrait = ({
         handled = true;
         const x = (event.clientX - bounds.left - frame[0] - frame[2] * HEAD.x) / frame[3];
         const y = (event.clientY - bounds.top - frame[1] - frame[3] * HEAD.y) / frame[3];
-        target.x = Math.max(-0.5, Math.min(0.5, x));
-        target.y = Math.max(-0.26, Math.min(0.2, y - 0.08));
+        target = onBoom(clamp(x * 2.6, MAX_SWING), clamp(y * 0.15, 0.06));
       };
 
       resize();

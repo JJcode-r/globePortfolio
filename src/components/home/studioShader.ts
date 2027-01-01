@@ -68,9 +68,10 @@ void main() {
   // Haze in the beam.
   vec2 aim = normalize(middle + vec2(0.0, 0.16) - uLamp.xy);
   vec2 ray = p - uLamp.xy;
-  float along = max(dot(ray, aim), 0.001);
+  float ahead = dot(ray, aim);
+  float along = max(ahead, 0.001);
   float across = abs(ray.x * aim.y - ray.y * aim.x);
-  float beam = pow(smoothstep(0.3, 0.0, across / along), 1.4) * exp(-along * 1.9);
+  float beam = pow(smoothstep(0.3, 0.0, across / along), 1.4) * exp(-along * 1.9) * smoothstep(0.0, 0.14, ahead);
   float drift = noise(p * 3.2 + vec2(uTime * 0.035, -uTime * 0.02)) * 0.6 + noise(p * 8.0 - uTime * 0.03) * 0.4;
   vec3 haze = uKey * beam * (0.35 + drift) * 0.2 * key;
   lit += haze;
@@ -85,7 +86,7 @@ void main() {
     vec3 l = normalize(toLamp);
     float facing = max((dot(n, l) + 0.16) / 1.16, 0.0);
     float sheen = pow(max(dot(n, normalize(l + vec3(0, 0, 1))), 0.0), 22.0);
-    vec3 body = base * uKey * (0.06 + 0.94 * pow(facing, 1.6)) * reach * 4.3 * key;
+    vec3 body = base * uKey * (0.06 + 0.94 * pow(facing, 1.6)) * reach * 3.7 * key;
     body += uKey * sheen * (0.006 + base * 0.1) * reach * key;
     float edge = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.6) * smoothstep(0.25, 0.95, n.x * uRimSide - n.y * 0.25);
     body += uRim * edge * (0.16 + base * 2.6) * 1.7 * back;
