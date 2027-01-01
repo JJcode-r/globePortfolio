@@ -90,6 +90,39 @@ export const PROJECTS: ProjectEntry[] = [
     ],
   },
   {
+    slug: 'priime',
+    name: 'Pri!me the Creative',
+    kind: 'Artist portfolio and commissions, client project',
+    status: 'live',
+    summary: 'A 3D museum for a painter, body artist and musician, where every work can be commissioned.',
+    blurb:
+      'Pri!me paints, builds portraits from scraps of cloth, paints bodies and sings. I built him a site that visitors walk through, so the work is met one piece at a time instead of scrolled past in a grid.',
+    stack: ['Next.js', 'React', 'TypeScript', 'WebGL 2', 'Tailwind CSS'],
+    live: 'https://priime-five.vercel.app/',
+    media: {
+      desktopPoster: '/work/priime-desktop.webp',
+      mobilePoster: '/work/priime-mobile.webp',
+    },
+    blocks: [
+      {
+        heading: 'A museum you can walk through',
+        body: 'Each work hangs in its own room of a flooded hall, drawn in WebGL with shaders I wrote for it. Scrolling walks you forward, or the museum walks you itself.',
+      },
+      {
+        heading: 'Made from his own materials',
+        body: 'Scraps of cloth fly together into his name and portrait. Strokes of paint and a sewn thread carry you from one section to the next.',
+      },
+      {
+        heading: 'Every work leads to a commission',
+        body: 'The link beside a piece fills in the request for you. The form then opens WhatsApp with the message written and ready to send.',
+      },
+      {
+        heading: 'Built for ordinary phones too',
+        body: 'Slow devices get a lower resolution and small screens get smaller pictures. Without WebGL, the works hang on a plain wall with their text.',
+      },
+    ],
+  },
+  {
     slug: 'fortune',
     name: 'Fortune, Virtual Assistant',
     kind: 'Freelance portfolio, client project',

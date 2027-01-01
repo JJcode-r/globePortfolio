@@ -12,6 +12,12 @@ export const SCENES: Record<string, string[]> = {
     'I traced it to a scheduled job with no conditions and a broken cache key.',
     'I fixed both. The reads fell to 2 million.',
   ],
+  priime: [
+    'Pri!me is a painter, a body artist and a musician. One site had to hold all of it.',
+    'So I built him a 3D museum. You scroll, and you walk through his work.',
+    'Scraps of his cloth fly together to spell his name.',
+    'Like a piece? One tap starts a commission.',
+  ],
   thrivewitht: [
     'A wellness business in Australia needed one page that books calls.',
     'Booking, forms and search worked from day one. No revision rounds.',
