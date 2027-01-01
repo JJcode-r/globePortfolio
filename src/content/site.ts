@@ -4,13 +4,6 @@ export const HERO = {
     "I'm Joshua Igburu, a full stack engineer in Nigeria. I take payments, platforms and products from an empty repo to live customers.",
 };
 
-/** Told while the sun crosses the sky. `from` and `to` are points in the opening scene. */
-export const DAY_STORY = [
-  { from: 0.19, to: 0.37, text: "I'm a computer science student at Federal University Otuoke." },
-  { from: 0.4, to: 0.58, text: 'I build production software in the same hours other people study it.' },
-  { from: 0.76, to: 1.05, text: 'Still working.' },
-];
-
 /** What each live project says while its screen is lit. One thought per line. */
 export const SCENES: Record<string, string[]> = {
   gobig: [
@@ -27,8 +20,9 @@ export const SCENES: Record<string, string[]> = {
 };
 
 export const ABOUT = {
-  lead: 'My instinct is to go deeper, not around. Problems get understood before they get closed.',
+  lead: "I'm a computer science student at Federal University Otuoke. I build production software in the same hours other people study it.",
   body: [
+    'My instinct is to go deeper, not around. Problems get understood before they get closed.',
     'I work under two names. GlobeTheDev handles client work: websites, web apps and platforms for businesses across Nigeria and internationally. Gemynd is where I build the products I want to exist, from webhook monitoring to community intelligence.',
     'I am available now for engineering roles and freelance work.',
   ],

@@ -4,20 +4,61 @@
   --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --color-room: #0a111f;
+  --color-ink: var(--ink);
+  --color-ink-flip: var(--ink-flip);
+  --color-accent: var(--accent);
   --color-paper: #f1ece4;
   --color-lamp: #ffbf86;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-slow: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f1ece4;
+}
+
+@property --ink-flip {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b111c;
+}
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffbf86;
+}
+
+@property --bar {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0a111f;
+}
+
 @layer base {
   html {
-    --ink: #0b111c;
-    --ink-flip: #f1ece4;
-    --bar: transparent;
+    --ink: #f1ece4;
+    --ink-flip: #0b111c;
+    --accent: #ffbf86;
+    --bar: #0a111f;
     color-scheme: dark;
     scroll-padding-top: 72px;
-    background: var(--color-room);
+    background: var(--bar);
+    transition:
+      --ink 700ms ease,
+      --ink-flip 700ms ease,
+      --accent 700ms ease,
+      --bar 700ms ease;
+  }
+
+  html[data-sky='day'] {
+    --ink: #0b111c;
+    --ink-flip: #f7f8f8;
+    --accent: #8a4714;
+    --bar: #f4f6f7;
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -27,7 +68,6 @@
   }
 
   body {
-    background: var(--color-room);
     color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -85,6 +125,131 @@
 
   &:hover {
     text-decoration-color: var(--color-lamp);
+  }
+}
+
+/* The day and the night behind the homepage. The sun and the moon keep to slow, fixed paths. */
+.sky,
+.sky-day,
+.sky-night {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sky {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky-day {
+  background: linear-gradient(#f4f6f7, #fbfaf7 55%, #fcf9f2);
+}
+
+.sky-night {
+  background: linear-gradient(#070c17, #0a111f);
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+[data-sky='night'] .sky-night {
+  opacity: 1;
+}
+
+.sky-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(var(--tall-x), var(--tall-y));
+}
+
+.sun,
+.moon {
+  width: clamp(64px, 6vw, 88px);
+  max-width: none;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.sun {
+  background: radial-gradient(circle, #fff8dc, #ffebae);
+  box-shadow: 0 0 90px 24px rgb(255 236 176 / 0.4);
+  animation: sunrise 1800ms var(--ease-out-strong) both;
+}
+
+.moon {
+  box-shadow: 0 0 60px 6px rgb(150 175 235 / 0.16);
+}
+
+@keyframes sunrise {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+.header-veil {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 6rem;
+  pointer-events: none;
+  background: linear-gradient(var(--bar) 55%, transparent);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+[data-scrolled] .header-veil {
+  opacity: 1;
+}
+
+/* Sized from its own box, so the face always clears the headline below it. */
+.hero-figure {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, transparent 6%, #000 34%);
+}
+
+.hero-figure img {
+  position: absolute;
+  top: 27cqh;
+  left: calc(56% - 26cqh);
+  width: auto;
+  max-width: none;
+  height: 180cqh;
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 21/20) {
+  .hero-figure {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(to top, transparent, #000 15%);
+  }
+
+  .hero-figure img {
+    top: 12.5cqh;
+    left: calc(69% - 21cqh);
+    height: 146cqh;
+  }
+
+  .sky-body {
+    transform: translate(var(--wide-x), var(--wide-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .sky-night {
+    transition: none;
+  }
+
+  .sun {
+    animation: none;
   }
 }
 

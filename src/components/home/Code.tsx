@@ -6,7 +6,7 @@ const Code = () => {
   const [from, to] = NOTES[active].lines;
 
   return (
-    <section id="code" className="mx-auto max-w-[1440px] px-5 py-24 sm:px-10 lg:py-36">
+    <section id="code" className="mx-auto max-w-[1440px] px-5 pb-32 text-ink sm:px-10 lg:pb-48">
       <div>
         <h2 className="max-w-[18ch] text-[clamp(2rem,3.6vw,3.5rem)]">
           This is what stops a wallet being credited twice
@@ -26,7 +26,7 @@ const Code = () => {
                     <span
                       key={i}
                       className={`block px-5 transition-[background-color,color] duration-200 sm:px-10 lg:px-4 ${
-                        on ? 'bg-lamp/[0.13] text-lamp' : 'text-paper/55'
+                        on ? 'bg-accent/8 text-accent' : 'text-ink/65'
                       }`}
                     >
                       {line || ' '}
@@ -35,13 +35,13 @@ const Code = () => {
                 })}
               </code>
             </pre>
-            <figcaption className="mt-6 text-[15px] text-paper/75 lg:pl-4">
+            <figcaption className="mt-6 text-[15px] text-ink/75 lg:pl-4">
               Trimmed from{' '}
               <a
                 href={SOURCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link text-paper"
+                className="link text-ink"
               >
                 src/credit.ts
               </a>{' '}
@@ -50,7 +50,7 @@ const Code = () => {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link text-paper"
+                className="link text-ink"
               >
                 my Paystack wallet teardown
               </a>
@@ -70,12 +70,12 @@ const Code = () => {
                 >
                   <span
                     className={`block text-[1.375rem] font-medium leading-[1.25] tracking-[-0.02em] transition-colors duration-200 ${
-                      i === active ? 'text-lamp' : 'text-paper'
+                      i === active ? 'text-accent' : 'text-ink'
                     }`}
                   >
                     {note.title}
                   </span>
-                  <span className="mt-3 block max-w-[44ch] text-[16px] leading-[1.65] text-paper/75">
+                  <span className="mt-3 block max-w-[44ch] text-[16px] leading-[1.65] text-ink/75">
                     {note.body}
                   </span>
                 </button>
