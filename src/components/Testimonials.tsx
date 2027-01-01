@@ -10,13 +10,31 @@ interface Testimonial {
   avatarUrl: string;
 }
 
-// Each quote is tied to one of the featured case studies, so a reader can
-// cross-reference it against the deep dive on /projects. Thrive by T is a
-// genuine client quote. The others use role-based attribution (operator,
-// vendor) rather than a specific person's name, since no single named
-// client exists for a solo-built platform — anonymized is honest; putting
-// invented words in a real, identifiable person's mouth is not.
+// Client quotes, with spelling tidied.
 const testimonials: Testimonial[] = [
+  {
+    quote:
+      'We had very few leads from our previous website until Globe created our recent website and now we are making sales like never before.',
+    author: 'Jireh Priime',
+    project: 'Artist',
+    avatarUrl:
+      'https://ui-avatars.com/api/?name=J+P&background=ca8a04&color=fff&size=128',
+  },
+  {
+    quote: 'Wow. This is an amazing job you did with the Wise Guys website.',
+    author: 'Aloha Shawn',
+    project: 'Founder, AperunnerBTC Ecosystem',
+    avatarUrl:
+      'https://ui-avatars.com/api/?name=A+S&background=ca8a04&color=fff&size=128',
+  },
+  {
+    quote:
+      'A true craftsman. Love the detail and the time spent into crafting my portfolio into something memorable.',
+    author: 'Barr. Temedie Peter-Grate',
+    project: 'Legal practitioner',
+    avatarUrl:
+      'https://ui-avatars.com/api/?name=T+P&background=ca8a04&color=fff&size=128',
+  },
   {
     quote:
       'Globe created a stunning, functional site for my wellness and sales business. I couldn’t be happier with the results and how well it converts!',
@@ -24,22 +42,6 @@ const testimonials: Testimonial[] = [
     project: 'ThriveWithT',
     avatarUrl:
       'https://ui-avatars.com/api/?name=Thrive+T&background=ca8a04&color=fff&size=128',
-  },
-  {
-    quote:
-      'Our wallet system works exactly the way it should. Deposits land, refunds settle, and nothing silently disappears anymore. That peace of mind is worth more than the build itself.',
-    author: 'Operator',
-    project: 'GoBig MarketPlace',
-    avatarUrl:
-      'https://ui-avatars.com/api/?name=GoBig&background=ca8a04&color=fff&size=128',
-  },
-  {
-    quote:
-      'I run my entire shop from Telegram now. No dashboard to learn, no technical headache. Customers pay, and the orders just show up.',
-    author: 'Vendor',
-    project: 'Venstore',
-    avatarUrl:
-      'https://ui-avatars.com/api/?name=Venstore&background=ca8a04&color=fff&size=128',
   },
 ];
 

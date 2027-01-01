@@ -405,9 +405,9 @@ export const WorkExperience: React.FC = () => {
       >
         <CtaPanel
           eyebrow="Want more detail?"
-          title="See the Full Case Studies"
-          body="Every project above has a deeper write-up: what I built, the production problems I hit, and how I fixed them."
-          buttonLabel="View All Case Studies"
+          title="The work, and what it cost to get right."
+          body="Each entry says what I built and what went wrong on the way."
+          buttonLabel="Read the case studies"
           to="/projects"
         />
       </motion.div>

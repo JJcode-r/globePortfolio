@@ -16,12 +16,12 @@ const statusTone: Record<ProjectStatus, string> = {
   prelaunch: 'text-sky-700 bg-sky-50 border-sky-200',
 };
 
-const StatusChip: React.FC<{ status: ProjectStatus }> = ({ status }) => (
+const StatusChip: React.FC<{ status: ProjectStatus; label?: string }> = ({ status, label }) => (
   <span
     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium ${statusTone[status]}`}
   >
     <span className="inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-    {STATUS_LABEL[status]}
+    {label ?? STATUS_LABEL[status]}
   </span>
 );
 
@@ -138,7 +138,7 @@ const ProjectSection: React.FC<{ project: ProjectEntry; index: number }> = ({
       >
         {project.name}
       </h2>
-      <StatusChip status={project.status} />
+      <StatusChip status={project.status} label={project.statusLabel} />
     </div>
 
     <p className="mt-2 text-[14px] text-neutral-500">{project.kind}</p>
@@ -272,9 +272,8 @@ const ProjectsPage: React.FC = () => {
             The work, and what it cost to get right.
           </h1>
           <p className="max-w-[46ch] text-[1.0625rem] leading-[1.8] text-neutral-600 lg:pb-2">
-            Six platforms spanning payment infrastructure, financial ledgers and social
-            commerce. Each entry includes what I built, and the production problems that
-            only appear once real money is moving.
+            Client work ships as GlobeTheDev. My own products ship as Gemynd. Each entry says
+            what I built and what went wrong on the way.
           </p>
         </div>
 

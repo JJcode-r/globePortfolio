@@ -21,7 +21,7 @@ const SOCIAL_LINKS = [
 type Audience = "employer" | "freelance";
 
 const PROJECT_TYPES = ["Website", "Web app", "Full platform", "Not sure yet"];
-const BUDGET_RANGES = ["Under $2k", "$2k – $7k", "$7k – $20k", "$20k+", "Let's discuss"];
+const BUDGET_RANGES = ["Under $2k", "$2k to $7k", "$7k to $20k", "$20k or more", "Let's discuss"];
 
 type FormErrors = Partial<
   Record<"fullName" | "email" | "orgOrRole" | "secondary" | "message", string>
@@ -64,8 +64,8 @@ export default function CTAform() {
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (!fullName.trim()) next.fullName = "Enter your name.";
-    if (!email.trim()) next.email = "Enter your email.";
-    else if (!/\S+@\S+\.\S+/.test(email)) next.email = "That email doesn't look right.";
+    if (!email.trim()) next.email = "Enter a valid email.";
+    else if (!/\S+@\S+\.\S+/.test(email)) next.email = "Enter a valid email.";
     if (!orgOrRole.trim())
       next.orgOrRole = audience === "employer" ? "Enter your company name." : "Pick a project type.";
     if (!secondary.trim())
@@ -129,7 +129,7 @@ export default function CTAform() {
       console.error(err);
       setSubmitting(false);
       setProgress(0);
-      setErrors({ message: "Something went wrong sending that. Try again, or use a link below." });
+      setErrors({ message: "That didn't send. Try again, or use a link below." });
     }
   };
 
@@ -161,8 +161,7 @@ export default function CTAform() {
               Start a project
             </h2>
             <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.75] text-white/60">
-              Hiring for a role or bringing a freelance build? Six fields, one
-              message, and I'll reply with the right next step.
+              I read every message myself and reply within a day or two.
             </p>
 
             <AnimatePresence mode="wait">
@@ -179,7 +178,7 @@ export default function CTAform() {
                   <div>
                     <h3 className="text-lg font-semibold text-white">Sent. Thank you.</h3>
                     <p className="mt-1 text-[14px] leading-relaxed text-white/60">
-                      I read every message myself and reply within a day or two.
+                      You'll hear from me within a day or two.
                     </p>
                   </div>
                   <button
@@ -187,7 +186,7 @@ export default function CTAform() {
                     onClick={resetForm}
                     className="mt-1 inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-[13px] font-semibold text-neutral-950 transition-colors hover:bg-yellow-300"
                   >
-                    Start a new inquiry
+                    Send another message
                   </button>
                 </motion.div>
               ) : (
@@ -205,8 +204,8 @@ export default function CTAform() {
                   <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="I'm reaching out as">
                     {(
                       [
-                        { id: "employer", label: "Hiring company", Icon: Briefcase },
-                        { id: "freelance", label: "Freelance client", Icon: User },
+                        { id: "employer", label: "I'm hiring", Icon: Briefcase },
+                        { id: "freelance", label: "I have a project", Icon: User },
                       ] as const
                     ).map(({ id, label, Icon }) => (
                       <button
@@ -253,7 +252,7 @@ export default function CTAform() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
+                        placeholder="Email"
                         className={`${fieldBase} ${errors.email ? fieldErr : fieldOk}`}
                         aria-invalid={!!errors.email}
                       />
@@ -290,7 +289,7 @@ export default function CTAform() {
                           id="orgOrRoleInput"
                           value={orgOrRole}
                           onChange={(e) => setOrgOrRole(e.target.value)}
-                          placeholder="Company name"
+                          placeholder="Company"
                           className={`${fieldBase} ${errors.orgOrRole ? fieldErr : fieldOk}`}
                           aria-invalid={!!errors.orgOrRole}
                         />
@@ -311,7 +310,7 @@ export default function CTAform() {
                           aria-invalid={!!errors.secondary}
                         >
                           <option value="" disabled>
-                            Budget range
+                            Budget
                           </option>
                           {budgetOptions.map((opt) => (
                             <option key={opt} value={opt} className="text-black">
@@ -324,7 +323,7 @@ export default function CTAform() {
                           id="secondaryInput"
                           value={secondary}
                           onChange={(e) => setSecondary(e.target.value)}
-                          placeholder="Role, e.g. Senior Backend Engineer"
+                          placeholder="Role"
                           className={`${fieldBase} ${errors.secondary ? fieldErr : fieldOk}`}
                           aria-invalid={!!errors.secondary}
                         />
@@ -342,8 +341,8 @@ export default function CTAform() {
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={
                         audience === "employer"
-                          ? "What are you building, and what does this role own?"
-                          : "What are you trying to build or fix?"
+                          ? "What would this role own?"
+                          : "What do you want built or fixed?"
                       }
                       rows={4}
                       className={`${fieldBase} resize-none ${errors.message ? fieldErr : fieldOk}`}
@@ -366,7 +365,7 @@ export default function CTAform() {
                         aria-hidden="true"
                       />
                     )}
-                    <span className="relative">{submitting ? "Sending…" : "Send"}</span>
+                    <span className="relative">{submitting ? "Sending" : "Send message"}</span>
                     {!submitting && (
                       <ArrowRight className="relative h-4 w-4" aria-hidden="true" />
                     )}

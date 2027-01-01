@@ -25,8 +25,8 @@ const defaultClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
 const CtaPanel: React.FC<CtaPanelProps> = ({
   variant = "panel",
   eyebrow = "Ready to move?",
-  title = "Let's Build Something Great",
-  body = "Have a vision in mind or just need a fresh online presence? Let's team up and turn your ideas into a site that inspires, converts, and stands out.",
+  title = "Tell me what you want built",
+  body = "I read every message myself and reply within a day or two.",
   buttonLabel = "Start a project",
   to,
   onClick = defaultClick,

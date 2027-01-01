@@ -2,21 +2,11 @@
 // page proves. Depth that belongs to a specific build lives in projects.ts.
 
 export const HERO = {
-  name: 'Joshua Igburu',
+  headline: 'I build software that handles real money.',
   alias: 'Globe the Dev',
-  role: 'Full-Stack Engineer & Product Builder',
   pitch:
-    'I build web systems that handle real money, real users, and real edge cases: product infrastructure, payment integrations, and client-facing platforms, from zero to production.',
+    "I'm Joshua Igburu, a full stack engineer in Nigeria. I take payments, platforms and products from an empty repo to live customers.",
   location: 'Based in Nigeria. Working globally.',
-};
-
-export const ABOUT = {
-  lead:
-    "I'm a full-stack developer and CS student at Federal University Otuoke who builds production software in the same hours other people study it.",
-  depth:
-    "My instinct is to go deeper, not around. When a D1 database read count hit 753 million rows overnight, I didn't restart and hope. I traced it to an unconditional cron combined with a broken pagination cache key, fixed it, and built a layer to stop it happening again. Problems get understood before they get closed.",
-  brands:
-    'I operate two brands. GlobeTheDev handles client work: websites, web apps and platforms for businesses across Nigeria and internationally. Gemynd is where I build products I actually want to exist.',
 };
 
 export type Service = {
@@ -25,22 +15,10 @@ export type Service = {
 };
 
 export const SERVICES: Service[] = [
-  {
-    title: 'Full-Stack Development',
-    body: 'APIs on Cloudflare Workers, relational data modelling, Next.js frontends. Systems designed for production, not demos.',
-  },
-  {
-    title: 'Payment Infrastructure',
-    body: "Webhook verification, idempotent crediting, silent-failure detection, retry logic, reconciliation dashboards. I've debugged wallet credits that never landed and built the admin tooling to catch it before support tickets arrive.",
-  },
-  {
-    title: 'SaaS Architecture',
-    body: 'Monorepo structure, multi-tenant design, background job patterns, KV caching: the boring decisions that let products scale without rewrites.',
-  },
-  {
-    title: 'Web Design & Landing Pages',
-    body: 'Editorial aesthetics, scroll-driven animation, conversion-focused layouts. Built to load fast and look like they cost more than they did.',
-  },
+  { title: 'Payment systems', body: 'Paystack, Flutterwave, wallets, refunds and reconciliation.' },
+  { title: 'Full stack products', body: 'TypeScript, Next.js, Cloudflare Workers and PostgreSQL.' },
+  { title: 'SaaS architecture', body: 'Many customers on one codebase, with queues and caching.' },
+  { title: 'Websites', body: 'Fast pages that lead visitors to one clear action.' },
 ];
 
 export type Fluency = {

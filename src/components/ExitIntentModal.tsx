@@ -89,10 +89,10 @@ const ExitIntentModal = () => {
             </button>
 
             <h3 className="text-3xl font-extrabold text-yellow-400 mb-3">
-              Hold On! Don't Miss Out! 🛑
+              Tell me what you want built
             </h3>
             <p className="text-gray-300 mb-6 text-lg">
-              It looks like you're leaving. Before you go, let's start the conversation about your project. It only takes a minute!
+              I read every message myself and reply within a day or two.
             </p>
             
             <button

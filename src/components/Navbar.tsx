@@ -28,7 +28,7 @@ const idToNameMap: Record<string, string> = {
 const CTA_LABEL = "Start a project";
 // A separate route, not an in-page scroll: shown with an external-page icon
 // so it reads differently from the rest of the nav.
-const CASE_STUDIES_LABEL = "Case Studies";
+const CASE_STUDIES_LABEL = "Case studies";
 
 // Walks up to the first non-transparent background. Transparent sections are
 // painted by <body>, so the walk reaches it.

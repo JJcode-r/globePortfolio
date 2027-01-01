@@ -15,12 +15,10 @@ const Footer: React.FC = () => {
   ];
 
   const expertiseLinks = [
-    { name: 'Payment Integration', href: '#tech' },
-    { name: 'Wallet & Payout Systems', href: '#tech' },
-    { name: 'Full-Stack Development', href: '#projects' },
-    { name: 'SaaS Platforms', href: '#projects' },
-    { name: 'UI/UX', href: '#projects' },
-    { name: 'Performance Optimization', href: '#tech' },
+    { name: 'Payment systems', href: '#tech' },
+    { name: 'Full stack products', href: '#projects' },
+    { name: 'SaaS architecture', href: '#projects' },
+    { name: 'Websites', href: '#projects' },
   ];
 
   const connectLinks = [
@@ -30,7 +28,7 @@ const Footer: React.FC = () => {
       icon: 'fab fa-linkedin',
     },
     {
-      name: 'Twitter',
+      name: 'X',
       href: 'https://x.com/globe_the_dev?t=RO6MAOivsMGasX5H5XPZVA&s=09',
       icon: 'fab fa-twitter',
     },
@@ -125,7 +123,7 @@ const Footer: React.FC = () => {
             Joshua Igburu
           </div>
           <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
-            Building platforms that look premium and get paid.
+            I build software that handles real money.
           </p>
           <a
             href="#discovery"
@@ -205,7 +203,7 @@ const Footer: React.FC = () => {
             Joshua
           </div>
           <p className="text-gray-400 text-xs mt-1 mb-3">
-            Building platforms that look premium and get paid.
+            I build software that handles real money.
           </p>
         </div>
       </motion.div>
@@ -213,7 +211,7 @@ const Footer: React.FC = () => {
       <hr className="border-gray-700 my-6" />
 
       <div className="mt-4 w-full max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs text-center md:text-left">
-        <p>&copy; {new Date().getFullYear()} Joshua Igburu. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Joshua Igburu, Globe the Dev</p>
       </div>
     </footer>
   );
