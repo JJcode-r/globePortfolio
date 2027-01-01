@@ -108,7 +108,11 @@ const Sky = () => {
         moon: { x: moon.x * width, y: moon.y * height, r: size * 0.86 },
         lift,
         figureTop: lift + tuck,
-        mist: wide ? [height * 2, height * 2 + 1] : [Math.max(textTop - 70, chin + tuck), textTop + 50],
+        // Leaving the scene, the figure dissolves above its edge instead of trailing over the work.
+        mist: wide
+          ? [box.bottom - Math.min(-lift * 1.5, height * 0.4), box.bottom + 1]
+          : [Math.max(textTop - 70, lift + chin + tuck), textTop + 50],
+        presence: 1 - unit((-lift / height - 0.3) / 0.45),
       };
     };
 
@@ -119,7 +123,7 @@ const Sky = () => {
       root.style.setProperty('--bar', light ? rgb(top) : 'transparent');
     };
 
-    const paintFlat = ({ width, height, hour, sun, moon, figureTop, mist }: ReturnType<typeof look>) => {
+    const paintFlat = ({ width, height, hour, sun, moon, figureTop, mist, presence }: ReturnType<typeof look>) => {
       const body = sun.r ? sun : moon;
       const colour = sun.r ? rgb(hour.sun) : '#e9e7df';
       flatRef.current!.style.background = `radial-gradient(circle ${body.r}px at ${body.x}px ${body.y}px, ${colour} 98%, transparent), ${gradient(hour)}`;
@@ -132,6 +136,7 @@ const Sky = () => {
         transform: `translate(${x}px, ${top}px)`,
         filter: `brightness(${1 - hour.night * 0.6})`,
         maskImage: fade,
+        opacity: presence,
       });
     };
 
@@ -187,7 +192,7 @@ const Sky = () => {
         set('uNight', hour.night);
         set('uGlow', view.glow);
         set('uTime', view.seconds);
-        set('uShown', view.lift > -view.height ? 1 : 0);
+        set('uShown', view.presence);
         set('uMist', view.mist[0] * scale, view.mist[1] * scale);
         // At first light the sun is still under the horizon.
         if (view.lift < -view.height) set('uSun', canvas.width * 0.3, canvas.height * 1.05, 0);
