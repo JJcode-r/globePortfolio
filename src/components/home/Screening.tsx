@@ -137,7 +137,7 @@ const Screening = ({
           </motion.div>
         </div>
 
-        <div className="relative z-10 bg-gradient-to-t from-room via-room/85 to-transparent">
+        <div className="relative z-10 bg-[linear-gradient(to_top,transparent,rgb(7_12_23/0.85)_25%,rgb(7_12_23/0.8)_58%,transparent)]">
           <div className="mx-auto grid max-w-[1440px] gap-x-10 gap-y-4 px-5 pt-16 pb-9 sm:px-10 lg:grid-cols-[1fr_minmax(0,2fr)_1fr] lg:items-end lg:pb-12">
             <h3 id={`${project.slug}-name`} className="text-[1.5rem] leading-tight">
               {project.name}

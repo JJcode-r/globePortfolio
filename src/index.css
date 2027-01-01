@@ -92,6 +92,7 @@
 .stage {
   perspective: 1800px;
   perspective-origin: 50% 42%;
+  mask-image: linear-gradient(to top, transparent, #000 44px);
 }
 
 .screen {

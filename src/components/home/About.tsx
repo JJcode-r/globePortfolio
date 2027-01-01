@@ -17,7 +17,7 @@ const About = () => (
         framing={framing}
         light={MOONLIGHT}
         side={-1}
-        className="relative aspect-[4/5] mix-blend-lighten [mask-image:linear-gradient(to_top,transparent,#000_28%)] lg:sticky lg:top-0 lg:aspect-auto lg:h-svh lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_left,transparent,#000_26%),linear-gradient(to_top,transparent,#000_24%)]"
+        className="relative aspect-[4/5] mix-blend-lighten [mask-image:linear-gradient(to_top,transparent,#000_28%,#000_88%,transparent)] lg:sticky lg:top-0 lg:aspect-auto lg:h-svh lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_left,transparent,#000_26%),linear-gradient(to_top,transparent,#000_24%,#000_88%,transparent)]"
       />
     </div>
 
